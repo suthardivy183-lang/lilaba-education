@@ -10,14 +10,14 @@ import { TiltCard } from './ui/tilt-card'
 import { WordRotate } from './ui/word-rotate'
 
 const ROTATING_SUBJECTS = [
-  'Maths & Logic',
-  'Science & Labs',
-  'Board Subjects',
-  'Exam Confidence',
+  'Strong Basics',
+  'Science Labs',
+  'Exam & Competitions',
+  'Joyful Learning',
 ]
 
 interface HeroSectionProps {
-  onOpenBooking: (presetProgram?: string) => void
+  onOpenBooking: (presetSlot?: string) => void
   onOpenTour: () => void
 }
 
@@ -51,7 +51,7 @@ export function HeroSection({ onOpenBooking, onOpenTour }: HeroSectionProps) {
               className="inline-flex items-center gap-2 text-[0.88rem] font-medium text-[#46514B] mb-5"
             >
               <span className="w-2 h-2 rounded-full bg-[#A84321] shrink-0" aria-hidden="true" />
-              <span>Classes 1–12 · CBSE, GSEB &amp; ICSE</span>
+              <span>Std 1–10 · ~10 Students/Batch · AC Classrooms &amp; Lab</span>
             </motion.p>
 
             <h1 className="font-display font-semibold text-[2.5rem] sm:text-[3.25rem] lg:text-[3.4rem] xl:text-[3.8rem] leading-[1.07] tracking-[-0.03em] text-[#1A211D] [text-wrap:initial]">
@@ -80,9 +80,9 @@ export function HeroSection({ onOpenBooking, onOpenTour }: HeroSectionProps) {
               transition={{ duration: 0.6, delay: 0.28, ease: EDITORIAL_EASE }}
               className="mt-7 text-[1.06rem] sm:text-[1.12rem] leading-[1.68] text-[#515C56] max-w-[46ch]"
             >
-              A warm, distraction-free tuition centre where{' '}
-              <WordRotate words={ROTATING_SUBJECTS} /> click into place — one clear concept at a
-              time, guided personally by real mentors.
+              A healthy, family-like tuition centre for Std 1 to 10 where{' '}
+              <WordRotate words={ROTATING_SUBJECTS} /> click into place — taught personally from
+              the very basics by one dedicated mentor, with Sunday tests and our parent app.
             </motion.p>
 
             <motion.div
@@ -133,7 +133,7 @@ export function HeroSection({ onOpenBooking, onOpenTour }: HeroSectionProps) {
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-[0.95rem] font-bold text-[#1A211D]">
-                    {SITE_META.familiesCount}
+                    Mon–Sat · 4–6 PM &amp; 6–8 PM
                   </span>
                   <span className="inline-flex items-center gap-0.5 text-[#D99B26]">
                     <Star className="w-3.5 h-3.5 fill-current" />
@@ -143,7 +143,7 @@ export function HeroSection({ onOpenBooking, onOpenTour }: HeroSectionProps) {
                   </span>
                 </div>
                 <p className="text-[0.85rem] text-[#5C6660]">
-                  learning together at Lilaba Education
+                  Dedicated Sunday tests · Bag, diary, file &amp; parent app included
                 </p>
               </div>
             </motion.div>
@@ -152,7 +152,6 @@ export function HeroSection({ onOpenBooking, onOpenTour }: HeroSectionProps) {
           {/* Right Staggered Asymmetric 2x2 Editorial Studio Collage */}
           <div ref={collageRef} className="lg:col-span-6 xl:col-span-6">
             <div className="grid grid-cols-2 gap-4 sm:gap-5 max-w-[540px] mx-auto lg:ml-auto lg:mr-0">
-              {/* Left Portrait Column */}
               <motion.div style={{ y: leftColY }} className="flex flex-col gap-4 sm:gap-5 pt-6 sm:pt-9">
                 <TiltCard maxTilt={5}>
                   <motion.figure
@@ -185,7 +184,6 @@ export function HeroSection({ onOpenBooking, onOpenTour }: HeroSectionProps) {
                 </TiltCard>
               </motion.div>
 
-              {/* Right Portrait Column */}
               <motion.div style={{ y: rightColY }} className="flex flex-col gap-4 sm:gap-5">
                 <TiltCard maxTilt={5}>
                   <motion.figure

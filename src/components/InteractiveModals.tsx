@@ -87,21 +87,19 @@ interface EnquiryModalProps {
   onClose: () => void
 }
 
-const GRADE_OPTIONS = ['Std 1–5', 'Std 6–8', 'Std 9–10', 'Std 11–12', 'Olympiad Lab']
-const BOARD_OPTIONS = ['CBSE', 'GSEB', 'ICSE']
-const SLOT_OPTIONS = ['Morning (7:30–10 AM)', 'Afternoon (3:30–5:30 PM)', 'Evening (5:30–7:30 PM)']
+const GRADE_OPTIONS = ['Std 1–3', 'Std 4–5', 'Std 6–8', 'Std 9–10']
+const SLOT_OPTIONS = ['4:00 PM – 6:00 PM', '6:00 PM – 8:00 PM']
 
 export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps) {
   const [parentName, setParentName] = useState('')
   const [phone, setPhone] = useState('')
   const [pickedGrade, setPickedGrade] = useState<string | null>(null)
-  const [board, setBoard] = useState(BOARD_OPTIONS[0])
-  const [slot, setSlot] = useState(SLOT_OPTIONS[1])
+  const [slot, setSlot] = useState(SLOT_OPTIONS[0])
   const [note, setNote] = useState('')
   const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState(false)
 
-  const grade = pickedGrade ?? presetGrade ?? GRADE_OPTIONS[1]
+  const grade = pickedGrade ?? presetGrade ?? GRADE_OPTIONS[2]
 
   const handleClose = () => {
     setSubmitted(false)
@@ -137,35 +135,30 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
               Enquiry received successfully
             </h3>
             <p className="mt-3 text-[0.96rem] leading-[1.65] text-[#555F59] max-w-[42ch] mx-auto">
-              Thank you, <strong className="text-[#1A211D]">{parentName}</strong>. Our mentor desk
-              will call <strong className="text-[#1A211D]">{phone}</strong> within 2 hours with{' '}
-              <strong>{grade} ({board})</strong> fee details and{' '}
-              <strong>{slot}</strong> batch availability.
+              Thank you, <strong className="text-[#1A211D]">{parentName}</strong>. Sir will reach
+              out on <strong className="text-[#1A211D]">{phone}</strong> to discuss{' '}
+              <strong>{grade}</strong> annual admission details and seat availability in the{' '}
+              <strong>{slot}</strong> batch.
             </p>
             <div className="mt-6 rounded-2xl bg-white border border-[#EAE2D3] p-5 text-left text-[0.88rem] text-[#555F59] space-y-1.5">
               <p className="font-semibold text-[#1A211D]">{SITE_META.brandName}</p>
               <p>{SITE_META.address}</p>
               <p>{SITE_META.timings}</p>
             </div>
-            <LiquidButton
-              variant="forest"
-              size="md"
-              onClick={handleClose}
-              className="mt-7 px-9"
-            >
+            <LiquidButton variant="forest" size="md" onClick={handleClose} className="mt-7 px-9">
               Done
             </LiquidButton>
           </div>
         ) : (
           <div>
             <p className="text-[0.82rem] font-semibold text-[#9B3A1B] mb-2">
-              Admission Enquiry · {SITE_META.brandName}
+              Std 1–10 Admission Enquiry · {SITE_META.brandName}
             </p>
             <h3 className="font-display text-[1.85rem] sm:text-[2.1rem] leading-tight text-[#1A211D] pr-10">
-              Ask about batches, fees &amp; admissions
+              Enquire about batches &amp; annual admission
             </h3>
             <p className="mt-2 text-[0.94rem] text-[#555F59]">
-              Fill in the details below and our academic coordinator will call you back.
+              Small mixed batches (~10 students) taught from basics in AC classrooms.
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
@@ -183,7 +176,7 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
                     value={parentName}
                     onChange={(e) => setParentName(e.target.value)}
                     placeholder="e.g. Priya Patel"
-                    className="w-full rounded-xl bg-white border border-[#DDD4C4] px-4 py-3 text-[0.94rem] text-[#1A211D] placeholder:text-[#8E9691] focus:border-[#173E30] focus:outline-none"
+                    className="w-full rounded-xl bg-white border border-[#DDD4C4] px-4 py-3 text-[0.94rem] text-[#1A211D] placeholder:text-[#66706A] focus:border-[#173E30] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -199,14 +192,14 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98250 00000"
-                    className="w-full rounded-xl bg-white border border-[#DDD4C4] px-4 py-3 text-[0.94rem] text-[#1A211D] placeholder:text-[#8E9691] focus:border-[#173E30] focus:outline-none"
+                    className="w-full rounded-xl bg-white border border-[#DDD4C4] px-4 py-3 text-[0.94rem] text-[#1A211D] placeholder:text-[#66706A] focus:border-[#173E30] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
                 <span className="block text-[0.84rem] font-semibold text-[#1A211D] mb-2">
-                  Select student class
+                  Select student standard (1st – 10th)
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {GRADE_OPTIONS.map((opt) => (
@@ -226,48 +219,25 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <span className="block text-[0.84rem] font-semibold text-[#1A211D] mb-2">
-                    School board
-                  </span>
-                  <div className="flex gap-2">
-                    {BOARD_OPTIONS.map((opt) => (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setBoard(opt)}
-                        className={`flex-1 py-2.5 rounded-xl text-[0.86rem] font-semibold transition-colors cursor-pointer ${
-                          board === opt
-                            ? 'bg-[#173E30] text-[#FAF7F0]'
-                            : 'bg-white border border-[#E3DACB] text-[#4A544E]'
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="booking-slot"
-                    className="block text-[0.84rem] font-semibold text-[#1A211D] mb-2"
-                  >
-                    Preferred batch slot
-                  </label>
-                  <select
-                    id="booking-slot"
-                    value={slot}
-                    onChange={(e) => setSlot(e.target.value)}
-                    className="w-full rounded-xl bg-white border border-[#DDD4C4] px-3.5 py-2.5 text-[0.9rem] text-[#1A211D] focus:border-[#173E30] focus:outline-none"
-                  >
-                    {SLOT_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
+              <div>
+                <span className="block text-[0.84rem] font-semibold text-[#1A211D] mb-2">
+                  Preferred daily batch timing (Mon–Sat + Sunday Test)
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {SLOT_OPTIONS.map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => setSlot(opt)}
+                      className={`py-3 px-4 rounded-xl text-[0.88rem] font-semibold transition-colors cursor-pointer ${
+                        slot === opt
+                          ? 'bg-[#173E30] text-[#FAF7F0]'
+                          : 'bg-white border border-[#E3DACB] text-[#4A544E] hover:border-[#173E30]'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -276,15 +246,15 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
                   htmlFor="booking-note"
                   className="block text-[0.84rem] font-semibold text-[#1A211D] mb-1.5"
                 >
-                  Subjects or questions (optional)
+                  Child’s basics or questions (optional)
                 </label>
                 <textarea
                   id="booking-note"
                   rows={2}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="e.g. Need help with Maths & Science, or want weekend batch info"
-                  className="w-full rounded-xl bg-white border border-[#DDD4C4] px-4 py-3 text-[0.92rem] text-[#1A211D] placeholder:text-[#8E9691] focus:border-[#173E30] focus:outline-none resize-none"
+                  placeholder="e.g. Needs help from basics in Maths/Science or annual admission details"
+                  className="w-full rounded-xl bg-white border border-[#DDD4C4] px-4 py-3 text-[0.92rem] text-[#1A211D] placeholder:text-[#66706A] focus:border-[#173E30] focus:outline-none resize-none"
                 />
               </div>
 
@@ -294,12 +264,7 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
                 </p>
               )}
 
-              <LiquidButton
-                type="submit"
-                variant="forest"
-                size="lg"
-                className="w-full"
-              >
+              <LiquidButton type="submit" variant="forest" size="lg" className="w-full">
                 Submit admission enquiry
               </LiquidButton>
             </form>
@@ -325,7 +290,7 @@ export function ProgramDetailModal({
     <ModalShell
       isOpen={Boolean(program)}
       onClose={onClose}
-      title={program ? `${program.title} syllabus details` : 'Program details'}
+      title={program ? `${program.title} details` : 'Program details'}
     >
       {program && (
         <div>
@@ -343,8 +308,8 @@ export function ProgramDetailModal({
                 className="w-2.5 h-2.5 rounded-full"
                 style={{ backgroundColor: program.dotColor }}
               />
-              <span className="text-[0.74rem] font-bold tracking-[0.12em] uppercase text-[#5C6660]">
-                {program.category}
+              <span className="text-[0.8rem] font-semibold text-[#505A54]">
+                {program.subtitleTag}
               </span>
             </div>
 
@@ -355,29 +320,29 @@ export function ProgramDetailModal({
               {program.summary}
             </p>
 
-            {/* Quick Facts Row */}
+            {/* Quick Facts Row — No rupee fee amounts */}
             <div className="mt-6 grid grid-cols-3 gap-3">
               <div className="rounded-2xl bg-white border border-[#ECE4D6] p-3.5">
                 <Users className="w-4 h-4 text-[#173E30] mb-1.5" />
-                <p className="text-[0.76rem] text-[#66706A]">Batch cap</p>
-                <p className="text-[0.88rem] font-bold text-[#1A211D]">{program.batchSize}</p>
+                <p className="text-[0.76rem] text-[#66706A]">Batch size</p>
+                <p className="text-[0.88rem] font-bold text-[#1A211D]">~10 students</p>
               </div>
               <div className="rounded-2xl bg-white border border-[#ECE4D6] p-3.5">
                 <Clock className="w-4 h-4 text-[#173E30] mb-1.5" />
-                <p className="text-[0.76rem] text-[#66706A]">Schedule</p>
-                <p className="text-[0.88rem] font-bold text-[#1A211D]">{program.schedule}</p>
+                <p className="text-[0.76rem] text-[#66706A]">Daily slots</p>
+                <p className="text-[0.86rem] font-bold text-[#1A211D]">4–6 &amp; 6–8 PM</p>
               </div>
               <div className="rounded-2xl bg-white border border-[#ECE4D6] p-3.5">
                 <Calendar className="w-4 h-4 text-[#173E30] mb-1.5" />
-                <p className="text-[0.76rem] text-[#66706A]">Tuition fee</p>
-                <p className="text-[0.88rem] font-bold text-[#1A211D]">{program.monthlyFee}</p>
+                <p className="text-[0.76rem] text-[#66706A]">Fee plan</p>
+                <p className="text-[0.88rem] font-bold text-[#1A211D]">Annual</p>
               </div>
             </div>
 
-            {/* Subjects Covered */}
+            {/* Key Areas */}
             <div className="mt-6">
-              <p className="text-[0.78rem] font-bold tracking-[0.1em] uppercase text-[#5E6862] mb-2.5">
-                Subjects Included
+              <p className="text-[0.78rem] font-bold tracking-[0.08em] uppercase text-[#5E6862] mb-2.5">
+                Key Focus Areas
               </p>
               <div className="flex flex-wrap gap-2">
                 {program.subjects.map((subject) => (
@@ -393,8 +358,8 @@ export function ProgramDetailModal({
 
             {/* Highlights */}
             <div className="mt-6">
-              <p className="text-[0.78rem] font-bold tracking-[0.1em] uppercase text-[#5E6862] mb-2.5">
-                What Makes This Track Effective
+              <p className="text-[0.78rem] font-bold tracking-[0.08em] uppercase text-[#5E6862] mb-2.5">
+                How Lilaba Supports Your Child
               </p>
               <ul className="space-y-2.5">
                 {program.highlights.map((point) => (
@@ -415,20 +380,18 @@ export function ProgramDetailModal({
                 onClick={() => {
                   const mapToGrade =
                     program.id === 'foundation'
-                      ? 'Std 1–5'
-                      : program.id === 'middle-school'
+                      ? 'Std 1–3'
+                      : program.id === 'middle-lab'
                         ? 'Std 6–8'
-                        : program.id === 'board-excellence'
+                        : program.id === 'board-competitions'
                           ? 'Std 9–10'
-                          : program.id === 'senior-secondary'
-                            ? 'Std 11–12'
-                            : 'Olympiad Lab'
+                          : 'Std 6–8'
                   onClose()
                   onBookProgram(mapToGrade)
                 }}
                 className="flex-1"
               >
-                Enquire about {program.grades}
+                Enquire about this program
               </LiquidButton>
             </div>
           </div>
@@ -446,37 +409,40 @@ interface ClassTourModalProps {
 
 const SESSION_FLOW = [
   {
-    time: '00 – 30 MIN',
-    title: 'Visual concept explanation',
-    detail: 'Every topic begins on the whiteboard with real-life intuition and clear board examples—never rushed dictation.',
+    time: 'MONDAY – SATURDAY · 2 HRS',
+    title: 'Warm basics-first mentoring in AC classrooms',
+    detail:
+      'Sir sits closely with ~10 mixed Std 1–10 students (4–6 PM or 6–8 PM), patiently rebuilding basics and guiding daily school homework in their Lilaba diary.',
   },
   {
-    time: '30 – 75 MIN',
-    title: 'Guided notebook practice',
-    detail: 'Students solve graded problems in class while the mentor walks desk to desk spotting step-marking mistakes early.',
+    time: 'LAB, LIBRARY & COMPETITIONS',
+    title: 'Hands-on science lab & reading library',
+    detail:
+      'Instead of rote memorization, students see concepts come alive with science lab equipment, library books, and prep for Olympiads & competitions.',
   },
   {
-    time: '75 – 90 MIN',
-    title: 'Live doubt counter & recap',
-    detail: 'A 10-minute rapid recap plus open doubt solving so homework at home feels calm and independent.',
+    time: 'EVERY SUNDAY · TEST & APP SYNC',
+    title: 'Weekly test, parent app update & topper shirt badges',
+    detail:
+      'Sunday tests turn revision into a relaxed habit. Scores and daily attendance sync to the Student Management App, and weekly stars win pride shirt badges!',
   },
 ]
 
 export function ClassTourModal({ isOpen, onClose, onOpenBooking }: ClassTourModalProps) {
   return (
-    <ModalShell isOpen={isOpen} onClose={onClose} title="Inside a Lilaba Education class">
+    <ModalShell isOpen={isOpen} onClose={onClose} title="Inside a Lilaba Education week">
       <div className="p-7 sm:p-9">
         <p className="text-[0.82rem] font-semibold text-[#9B3A1B] mb-2">
-          Inside Every 90-Minute Session
+          Mon–Sat Classes · Sunday Test Day
         </p>
         <h3 className="font-display text-[1.9rem] leading-tight text-[#1A211D] pr-8">
-          How our daily tuition classes actually run
+          Inside a week at Lilaba Education
         </h3>
 
         <div className="mt-5 overflow-hidden rounded-[20px]">
           <img
             src="/images/classroom-mentor.jpg"
-            alt="Small batch classroom in session at Lilaba Education"
+            alt="Friendly Indian male teacher mentoring a small mixed batch of students in an AC classroom"
             className="w-full aspect-[16/9] object-cover"
           />
         </div>

@@ -1,17 +1,15 @@
 export interface ProgramItem {
   id: string
-  category: string
+  categoryGroup: 'Academics' | 'Campus & Growth'
   dotColor: string
   title: string
-  grades: string
-  boards: string[]
+  subtitleTag: string
   summary: string
   image: string
   imageAlt: string
   featured?: boolean
-  batchSize: string
+  badgeLabel: string
   schedule: string
-  monthlyFee: string
   subjects: string[]
   highlights: string[]
 }
@@ -57,19 +55,26 @@ export interface ParentReview {
   starColor: string
 }
 
-export interface BatchScheduleTrack {
-  id: string
-  tabLabel: string
-  gradePreset: string
+export interface WelcomeKitItem {
+  id: 'diary' | 'file' | 'bag' | 'app' | 'badge'
   title: string
-  boardsLabel: string
-  monthlyFee: number
-  annualMonthlyFee: number
-  batchCap: string
-  mentorRatio: string
-  weeklySchedule: { days: string; focus: string }[]
-  slots: { label: string; time: string; seatsLeft: number }[]
-  included: string[]
+  description: string
+  tag: string
+}
+
+export interface StudentAppFeature {
+  title: string
+  detail: string
+  sampleMetric: string
+}
+
+export interface BatchSlotInfo {
+  id: string
+  name: string
+  time: string
+  studentsPerBatch: string
+  details: string
+  note: string
 }
 
 export interface TopperHighlight {
@@ -84,6 +89,7 @@ export interface ImpactMetric {
   label: string
   to: number
   decimals?: number
+  prefix?: string
   suffix: string
   note: string
 }
@@ -96,148 +102,140 @@ export interface FaqItem {
 
 export const SITE_META = {
   brandName: 'Lilaba Education',
-  tagline: 'Personalised, teacher-led tuition classes helping curious students rise higher — one clear concept at a time.',
-  address: '2nd Floor, Vidya Complex, Near Navrangpura Circle, Ahmedabad',
+  tagline:
+    'A warm, family-like Std 1–10 tuition centre teaching from the very basics — with AC classrooms, science lab, library, Sunday tests, and our digital student tracking app.',
+  address: 'Lilaba Education Campus · AC Classrooms, Science Lab & Library',
   phone: '+91 98250 41280',
   email: 'admissions@lilabaeducation.in',
-  timings: 'Mon – Sat · 7:30 AM – 8:00 PM',
-  familiesCount: '1,200+ families',
+  timings: 'Mon – Sat · 4:00 PM – 8:00 PM | Sunday: Weekly Test',
+  batchTimingShort: '4:00 PM – 6:00 PM & 6:00 PM – 8:00 PM',
+  familiesCount: 'Std 1–10 families',
   ratingScore: '4.9',
-  reviewsCount: '480+ reviews',
+  reviewsCount: 'parent reviews',
 }
 
 export const NAV_LINKS = [
   { label: 'Programs', href: '#programs' },
-  { label: 'Timings', href: '#batch-schedule' },
   { label: 'Why Lilaba', href: '#why-lilaba' },
-  { label: 'Results', href: '#results' },
+  { label: 'Batches & App', href: '#batch-schedule' },
+  { label: 'Stories', href: '#stories' },
   { label: 'FAQ', href: '#faq' },
 ]
 
 export const HERO_PILLARS: PillarItem[] = [
   {
     id: 'clarity',
-    title: 'Concept Clarity',
-    subtitle: '(Fundamentals before formulas)',
+    title: 'Taught From Basics',
+    subtitle: '(Zero worry even if a student is weak)',
   },
   {
     id: 'attention',
-    title: 'Small Batches',
-    subtitle: '(Max 15 students per mentor)',
+    title: '~10 Students / Batch',
+    subtitle: '(4:00–6:00 PM & 6:00–8:00 PM slots)',
   },
   {
     id: 'confidence',
-    title: 'Exam Readiness',
-    subtitle: '(Weekly tests & mock drills)',
+    title: 'Student Tracking App',
+    subtitle: '(Live attendance & Sunday test marks)',
   },
 ]
 
 export const PROGRAMS: ProgramItem[] = [
   {
     id: 'foundation',
-    category: 'STD 1 – 5 · FOUNDATION',
-    dotColor: '#D4653F',
-    title: 'Foundation Explorers',
-    grades: 'Classes 1 to 5',
-    boards: ['CBSE', 'GSEB', 'ICSE'],
+    categoryGroup: 'Academics',
+    dotColor: '#A84321',
+    title: 'Basics & Primary Years',
+    subtitleTag: 'Std 1 to 5 · Zero-fear fundamentals',
     summary:
-      'Strong reading fluency, mental arithmetic, neat writing habits, and joyful daily homework guidance that builds early academic confidence.',
+      'We start patiently from the very basics — reading, tables, neat writing, daily homework diary habits, and gentle one-on-one support so no young learner falls behind.',
     image: '/images/program-foundation.jpg',
     imageAlt: 'Two smiling primary school students with backpacks holding illustrated books',
     featured: true,
-    batchSize: 'Max 12 students',
-    schedule: 'Mon – Fri · 1.5 hrs daily',
-    monthlyFee: '₹2,200 / month',
-    subjects: ['English Grammar & Reading', 'Mental & School Maths', 'Environmental Studies', 'Handwriting & Logic'],
+    badgeLabel: '~10 per batch',
+    schedule: 'Mon–Sat · 4–6 PM or 6–8 PM + Sunday Test',
+    subjects: ['Basic Maths & Tables', 'Reading & English Grammar', 'EVS & General Awareness', 'Daily Homework Diary'],
     highlights: [
-      'Zero rote memorisation — visual and story-led explanations',
-      'Daily school homework review + concept reinforcement',
-      'Monthly parent-teacher notebook check-in',
+      'Patient start from scratch for students who struggle with basics',
+      'Friendly family-like interaction with Sir — never strict or scary',
+      'Homework diary, study file & student bag included after admission',
     ],
   },
   {
-    id: 'middle-school',
-    category: 'STD 6 – 8 · CORE MASTERY',
-    dotColor: '#3B6AF5',
-    title: 'Middle School Mastery',
-    grades: 'Classes 6 to 8',
-    boards: ['CBSE', 'GSEB', 'ICSE'],
+    id: 'middle-lab',
+    categoryGroup: 'Academics',
+    dotColor: '#2B56C5',
+    title: 'Middle School & Science Lab',
+    subtitleTag: 'Std 6 to 8 · Concept clarity + practical lab',
     summary:
-      'Step-by-step algebra, geometry, science experiments, and structured answer-writing so students transition smoothly into high school.',
+      'Strong fundamentals in Maths, Science, and languages brought alive inside our in-house science lab — helping students actually see and enjoy what they study.',
     image: '/images/program-middle.jpg',
     imageAlt: 'Curious student exploring colorful geometric math blocks',
     featured: true,
-    batchSize: 'Max 14 students',
-    schedule: 'Mon – Sat · 2 hrs daily',
-    monthlyFee: '₹2,800 / month',
-    subjects: ['Mathematics', 'General Science', 'English & Comprehension', 'Social Science Basics'],
+    badgeLabel: 'In-house lab',
+    schedule: 'Mon–Sat · 4–6 PM or 6–8 PM + Sunday Test',
+    subjects: ['Mathematics from Basics', 'Practical Science Lab', 'English & Social Studies', 'Weekly Sunday Tests'],
     highlights: [
-      'NCERT & State Board line-by-line conceptual coverage',
-      'Dedicated Friday doubt-clearing & practice sheet lab',
-      'Bi-weekly chapter quizzes with WhatsApp parent summary',
+      'Weak topics rebuilt calmly from lower-grade basics before moving ahead',
+      'Hands-on demonstrations in our in-house science lab & library reading',
+      'Live attendance & Sunday test score updates on our parent app',
     ],
   },
   {
-    id: 'board-excellence',
-    category: 'STD 9 – 10 · BOARD PREP',
-    dotColor: '#E07A40',
-    title: 'Board Excellence',
-    grades: 'Classes 9 & 10',
-    boards: ['CBSE', 'GSEB'],
+    id: 'board-competitions',
+    categoryGroup: 'Academics',
+    dotColor: '#C45B2C',
+    title: 'Std 9–10 & Competition Prep',
+    subtitleTag: 'Std 9 & 10 · School exams, boards & competitions',
     summary:
-      'Disciplined board preparation with past-paper marathons, step-marking strategy, and personal error notebooks for 95%+ scores.',
+      'Focused board preparation for Classes 9 & 10 alongside coaching for Olympiads, scholarship exams, quizzes, and inter-school academic competitions.',
     image: '/images/program-boards.jpg',
-    imageAlt: 'Three high school students studying together around a sunlit classroom table',
-    batchSize: 'Max 15 students',
-    schedule: 'Mon – Sat · 2.5 hrs daily',
-    monthlyFee: '₹3,600 / month',
-    subjects: ['Mathematics (Standard & Basic)', 'Physics, Chemistry & Biology', 'English Literature & Grammar', 'Social Studies'],
+    imageAlt: 'Focused Indian school students studying together around a sunlit classroom table',
+    badgeLabel: 'Sunday tests',
+    schedule: 'Mon–Sat · 4–6 PM or 6–8 PM + Sunday Test',
+    subjects: ['Std 9–10 Maths & Science', 'Board Answer Writing', 'Olympiads & Scholarship Exams', 'Quiz & Competition Prep'],
     highlights: [
-      'Full syllabus completion by November + 3 rounds of full prelims',
-      'Individual answer-sheet review for board presentation marks',
-      'One-on-one remedial sessions for weak chapters',
+      'Dedicated Sunday test papers every single week for exam stamina',
+      'Preparation for multiple competitive exams & academic competitions',
+      'Special topper shirt badges to celebrate consistent hard work',
     ],
   },
   {
-    id: 'senior-secondary',
-    category: 'STD 11 – 12 · SCIENCE & COMMERCE',
-    dotColor: '#D99B26',
-    title: 'Science & Commerce Studio',
-    grades: 'Classes 11 & 12',
-    boards: ['CBSE', 'GSEB'],
+    id: 'campus-facilities',
+    categoryGroup: 'Campus & Growth',
+    dotColor: '#176646',
+    title: 'AC Classrooms, Lab & Library',
+    subtitleTag: 'Modern, comfortable campus environment',
     summary:
-      'Deep subject mentorship in Physics, Chemistry, Maths, Biology, Accounts, and Economics paired with competitive entrance fundamentals.',
-    image: '/images/program-senior.jpg',
-    imageAlt: 'Mentor guiding a senior secondary student through a notebook diagram',
-    batchSize: 'Max 15 students',
-    schedule: 'Mon – Sat · 3 hrs daily',
-    monthlyFee: '₹4,500 / month',
-    subjects: ['Physics & Chemistry', 'Mathematics / Biology', 'Accountancy & Statistics', 'Economics & Business Studies'],
+      'Cool air-conditioned classrooms, our own student reading library, and a practical science lab — built to feel welcoming, bright, and genuinely inspiring.',
+    image: '/images/campus-lab-library.jpg',
+    imageAlt: 'Curious students exploring a microscope and science lab corner beside wooden library bookshelves',
+    badgeLabel: 'AC + Library',
+    schedule: 'Accessible to every enrolled Std 1–10 student',
+    subjects: ['Air-Conditioned Classrooms', 'In-House Student Library', 'Practical Science Lab', 'Calm Small-Batch Seating'],
     highlights: [
-      'Subject-specialist faculty with 10+ years of board evaluation experience',
-      'Board + GUJCET / JEE / NEET foundation problem banks',
-      'Weekly timed mock exams with detailed topic analytics',
+      'Comfortable AC classrooms so evening study feels fresh and focused',
+      'Curated library with storybooks, science guides & competition books',
+      'Safe hands-on science lab equipment to turn theory into curiosity',
     ],
   },
   {
-    id: 'olympiad-focus',
-    category: 'OLYMPIADS & STUDY SKILLS',
-    dotColor: '#1E7A56',
-    title: 'Calm & Focus Lab',
-    grades: 'Classes 4 to 10',
-    boards: ['SOF', 'NTSE', 'Vedic Maths'],
+    id: 'celebrations-badges',
+    categoryGroup: 'Campus & Growth',
+    dotColor: '#B88116',
+    title: 'Celebrations, Sports Day & Badges',
+    subtitleTag: 'Family atmosphere & student recognition',
     summary:
-      'Speed arithmetic, logical reasoning, note-taking systems, and calm exam-hall habits that eliminate silly mistakes and test anxiety.',
+      'From Christmas and Sports Day to festive celebrations and proud topper shirt badges — students grow happily in a healthy environment where teacher and kids feel like family.',
     image: '/images/program-olympiad.jpg',
-    imageAlt: 'Focused young student smiling calmly at a tidy sunlit study desk',
-    batchSize: 'Max 12 students',
-    schedule: 'Sat & Sun · Weekend Studio',
-    monthlyFee: '₹1,500 / month',
-    subjects: ['Logical Reasoning', 'Vedic & Speed Maths', 'Science Olympiad Prep', 'Memory & Time Management'],
+    imageAlt: 'Happy student smiling warmly in a sunlit Lilaba Education study space',
+    badgeLabel: 'Shirt badges',
+    schedule: 'Year-round cultural days, sports day & Sunday awards',
+    subjects: ['Christmas & Festival Days', 'Annual Sports Day', 'Topper Shirt Badges', 'Team Competitions & Games'],
     highlights: [
-      'Practical focus techniques for distraction-free home study',
-      'SOF IMO, NSO & National Olympiad mock paper practice',
-      'Builds independent revision discipline without parent nagging',
+      'Special appreciation shirt badges pinned proudly on Sunday test toppers',
+      'Christmas, Sports Day & all major celebrations keep learning joyful',
+      'Zero fear or harsh strictness — warm family bond with Sir',
     ],
   },
 ]
@@ -245,60 +243,142 @@ export const PROGRAMS: ProgramItem[] = [
 export const SHOWCASE_FEATURES: ShowcaseFeature[] = [
   {
     id: 'adaptive',
-    title: 'Adapts to every learner',
+    title: 'Weak basics? We start from scratch',
     description:
-      'Whether your child needs extra patience on fractions or harder Olympiad problems, teachers pace worksheets to match their exact level.',
+      'Even if a student feels weak or behind in school, we patiently teach right from the fundamentals until concepts click with zero judgement.',
   },
   {
     id: 'mentors',
-    title: 'Real teachers on call',
+    title: 'One dedicated Sir, family bond',
     description:
-      'No crowded 60-student halls or recorded videos. Every student knows their subject mentor by name and gets doubts solved the very same day.',
+      'Led personally by one warm, approachable male mentor. No strict coaching fear — students speak freely, laugh, and learn like a close-knit family.',
   },
   {
     id: 'focused',
-    title: 'Calm, phone-free classrooms',
+    title: 'AC rooms, Science Lab & Library',
     description:
-      'Bright sunlit rooms, tidy desks, and a zero-distraction study culture designed purely around deep understanding and warm encouragement.',
+      'Comfortable air-conditioned classrooms with ~10 students per batch, backed by our own student reading library and hands-on science lab.',
   },
   {
     id: 'reports',
-    title: 'Clear weekly parent reports',
+    title: 'Digital Student Management App',
     description:
-      'Every Sunday evening you receive attendance, chapter test marks, and exact topics to revise — written in plain, honest language.',
+      'Our dedicated app connects parents directly — tracking daily attendance, Sunday test scores, homework progress, and topper milestones in real time.',
+  },
+]
+
+export const BATCH_SLOTS: BatchSlotInfo[] = [
+  {
+    id: 'batch-1',
+    name: 'Afternoon Batch · Slot 1',
+    time: '4:00 PM – 6:00 PM',
+    studentsPerBatch: '~10 students',
+    details: 'Mixed Std 1–10 mentored batch · Mon to Sat classes + Sunday Test',
+    note: 'Ideal right after afternoon school hours',
+  },
+  {
+    id: 'batch-2',
+    name: 'Evening Batch · Slot 2',
+    time: '6:00 PM – 8:00 PM',
+    studentsPerBatch: '~10 students',
+    details: 'Mixed Std 1–10 mentored batch · Mon to Sat classes + Sunday Test',
+    note: 'Ideal for evening routine & upper standards',
+  },
+]
+
+export const WEEKLY_RHYTHM = [
+  { days: 'Monday – Thursday', focus: 'Core subject concepts from basics + personal notebook work' },
+  { days: 'Friday', focus: 'Science lab experiments, library reading & competition prep' },
+  { days: 'Saturday', focus: 'Full chapter revision, doubt solving & diary check' },
+  { days: 'Sunday', focus: 'Dedicated weekly test day + topper shirt badge awards' },
+]
+
+export const WELCOME_KIT_ITEMS: WelcomeKitItem[] = [
+  {
+    id: 'diary',
+    title: 'Homework & Progress Diary',
+    description: 'Daily homework log, revision targets, and teacher-parent notes kept organized in one place.',
+    tag: 'Included',
+  },
+  {
+    id: 'file',
+    title: 'Personal Study File',
+    description: 'Dedicated Lilaba file to store neatly checked worksheets, Sunday test papers, and chapter notes.',
+    tag: 'Included',
+  },
+  {
+    id: 'bag',
+    title: 'Lilaba Student Bag',
+    description: 'Sturdy, proud everyday tuition bag given to every student right after admission.',
+    tag: 'Included',
+  },
+  {
+    id: 'app',
+    title: 'Student Management App Login',
+    description: 'Direct parent access to our digital platform tracking live attendance, test marks, and performance.',
+    tag: 'Digital Platform',
+  },
+  {
+    id: 'badge',
+    title: 'Topper Shirt Badges',
+    description: 'Special appreciation shirt badges awarded to Sunday test stars, improvers, and competition winners.',
+    tag: 'Appreciation',
+  },
+]
+
+export const STUDENT_APP_FEATURES: StudentAppFeature[] = [
+  {
+    title: 'Daily Attendance Alerts',
+    detail: 'Know the moment your child checks into their 4–6 PM or 6–8 PM batch — total peace of mind for parents.',
+    sampleMetric: '98% Present',
+  },
+  {
+    title: 'Sunday Test Performance',
+    detail: 'View every weekly Sunday test score, subject-wise trend, and growth from basics right on your phone.',
+    sampleMetric: 'Weekly Growth',
+  },
+  {
+    title: 'Homework & Diary Sync',
+    detail: 'Stay aligned with daily homework assignments, competition dates, and upcoming celebration days.',
+    sampleMetric: 'Synced Daily',
+  },
+  {
+    title: 'Topper Badge & Milestone Log',
+    detail: 'Celebrate every shirt badge, quiz win, and improvement milestone together as a family.',
+    sampleMetric: 'Badge Earned',
   },
 ]
 
 export const ROUTINE_STEPS: RoutineStep[] = [
   {
     number: '01',
-    title: 'Meet your mentor',
+    title: 'Meet Sir & check basics',
     description:
-      'A friendly 25-minute diagnostic session helps us understand your child’s foundation, comfort level, and upcoming school syllabus.',
+      'Visit our AC classroom, meet Sir in person, and talk openly about your child’s current basics, strengths, and comfort.',
     badgeBg: '#FDECE4',
     badgeText: '#9B3A1B',
   },
   {
     number: '02',
-    title: 'Join the right small batch',
+    title: 'Pick 4–6 PM or 6–8 PM',
     description:
-      'Students are placed in a focused group of at most 15 peers from the same board and grade, with a clear weekly chapter calendar.',
+      'Choose whichever of our two ~10-student mixed batches (Std 1–10) fits your child’s school routine best.',
     badgeBg: '#E6F0FE',
     badgeText: '#2A5BD7',
   },
   {
     number: '03',
-    title: 'Learn, practice, solve live',
+    title: 'Get your Welcome Kit & App',
     description:
-      'Concepts are taught visually first, followed by guided classwork and daily doubt counters so no question goes home unanswered.',
+      'Every admitted student receives their student bag, study file, homework diary, and parent Student Management App access.',
     badgeBg: '#EFE9FD',
     badgeText: '#6A44C4',
   },
   {
     number: '04',
-    title: 'Grow with weekly feedback',
+    title: 'Mon–Sat study + Sunday test',
     description:
-      'Chapter tests, paper-review clinics, and Sunday parent summaries keep families aligned — celebrating steady wins all year.',
+      'Learn warmly from basics Monday to Saturday, test steadily every Sunday, earn topper shirt badges, and enjoy festivals & Sports Day.',
     badgeBg: '#E4F3EB',
     badgeText: '#176646',
   },
@@ -307,42 +387,116 @@ export const ROUTINE_STEPS: RoutineStep[] = [
 export const FEATURED_STORIES: FeaturedStory[] = [
   {
     id: 'aarav-story',
-    eyebrow: 'Parent Story · Class 10 CBSE',
+    eyebrow: 'Parent Story · Std 10 Student',
     quote:
-      '“Aarav went from dreading Maths tests to solving past board papers on Sunday mornings and scoring 96% in Class 10. Lilaba Education gave him the calm confidence we couldn’t.”',
+      '“Aarav joined with shaky Maths basics and was terrified of school tests. Sir never scolded him — he started right from scratch like family. Now Aarav wears his Sunday topper shirt badge proudly and checks his own progress on the parent app.”',
     author: 'Priya & Rajesh Patel',
-    role: 'Parents of Aarav · Class 10 CBSE (96.4% aggregate)',
-    metricValue: '+28% jump',
-    metricLabel: 'in Maths & Science within 6 months',
+    role: 'Parents of Aarav · Std 10 (6:00–8:00 PM Batch)',
+    metricValue: 'From Basics',
+    metricLabel: 'to Sunday test topper badge winner',
     image: '/images/family-story.jpg',
     imageAlt: 'Proud parents reviewing a neat math notebook with their smiling teenage son at home',
     avatarInitials: 'RP',
   },
   {
     id: 'diya-story',
-    eyebrow: 'Board Topper · Class 12 Science',
+    eyebrow: 'Campus Life · Std 7 Student',
     quote:
-      '“The teachers never rushed through Physics numericals just to finish the syllabus. Because our batch had only 13 students, I could raise my hand ten times until a concept clicked.”',
-    author: 'Diya Deshmukh',
-    role: 'Class 12 Science Student · 95.8% GSEB Boards',
-    metricValue: '98 / 100',
-    metricLabel: 'in Class 12 Physics Board Exam',
+      '“Because there are only about 10 kids in our 4 to 6 batch, Sir sits right beside us whenever we get stuck. Doing real experiments in the science lab and celebrating Christmas and Sports Day together makes it feel like a second home.”',
+    author: 'Meera & Ketan Shah',
+    role: 'Parents of Diya · Std 7 (4:00–6:00 PM Batch)',
+    metricValue: '~10 Kids',
+    metricLabel: 'family-like small batch attention',
     image: '/images/classroom-mentor.jpg',
-    imageAlt: 'Mentor teaching a small classroom batch beside a science diagram',
-    avatarInitials: 'DD',
+    imageAlt: 'Friendly Indian male mentor teaching a small mixed group of smiling students in an AC classroom',
+    avatarInitials: 'MS',
   },
   {
     id: 'kabir-story',
-    eyebrow: 'Foundation Growth · Class 6 ICSE',
+    eyebrow: 'Parent App · Std 5 Student',
     quote:
-      '“Homework used to turn into an evening battle at home. Within a month at Lilaba, Kabir started packing his own bag and looking forward to his Friday logic worksheets.”',
+      '“From day one Kabir loved his Lilaba bag, homework diary, and file. As working parents, seeing his daily attendance and Sunday test scores right inside the Student Management App keeps us completely worry-free.”',
     author: 'Neha & Vikram Mehta',
-    role: 'Parents of Kabir · Class 6 ICSE',
-    metricValue: '100% consistent',
-    metricLabel: 'homework & weekly quiz streak',
-    image: '/images/program-boards.jpg',
-    imageAlt: 'Smiling students studying together in a bright sunlit classroom',
+    role: 'Parents of Kabir · Std 5',
+    metricValue: 'Live App',
+    metricLabel: 'daily attendance & Sunday test tracking',
+    image: '/images/program-foundation.jpg',
+    imageAlt: 'Two smiling Lilaba Education primary students proudly holding their school books and bags',
     avatarInitials: 'NM',
+  },
+]
+
+export const IMPACT_METRICS: ImpactMetric[] = [
+  {
+    label: 'Students per batch',
+    to: 10,
+    prefix: '~',
+    suffix: '',
+    note: 'Small mixed Std 1–10 personal mentoring',
+  },
+  {
+    label: 'Standards mentored',
+    to: 10,
+    prefix: '1–',
+    suffix: 'th',
+    note: 'Taught patiently right from the basics',
+  },
+  {
+    label: 'Days a week rhythm',
+    to: 6,
+    suffix: '+1',
+    note: 'Mon–Sat classes & Sunday test day',
+  },
+  {
+    label: 'Parent app visibility',
+    to: 100,
+    suffix: '%',
+    note: 'Live attendance & performance tracking',
+  },
+]
+
+export const TOPPER_HIGHLIGHTS: TopperHighlight[] = [
+  {
+    name: 'Sunday Test Topper',
+    score: 'Shirt Badge',
+    detail: 'Awarded weekly for top scores & growth',
+    badgeBg: '#FDF3D7',
+    badgeText: '#7A5404',
+  },
+  {
+    name: 'Aarav Patel · Std 10',
+    score: '96% Maths',
+    detail: 'Rebuilt fundamentals from scratch',
+    badgeBg: '#E4F3EB',
+    badgeText: '#14553A',
+  },
+  {
+    name: 'Science Lab Club',
+    score: 'Hands-On',
+    detail: 'Practical experiments for Std 5–10',
+    badgeBg: '#E6F0FE',
+    badgeText: '#214BB8',
+  },
+  {
+    name: 'Kavya Mehta · Std 8',
+    score: 'Olympiad Star',
+    detail: 'District Science & Quiz competition',
+    badgeBg: '#EFE9FD',
+    badgeText: '#5833B0',
+  },
+  {
+    name: 'Christmas & Sports Day',
+    score: 'All Celebrations',
+    detail: 'Joyful family culture all year round',
+    badgeBg: '#FDECE4',
+    badgeText: '#9B3A1B',
+  },
+  {
+    name: 'Admission Welcome Kit',
+    score: 'Bag + Diary + App',
+    detail: 'Diary, file, bag & digital app access',
+    badgeBg: '#E4F3EB',
+    badgeText: '#14553A',
   },
 ]
 
@@ -350,293 +504,111 @@ export const PARENT_REVIEWS: ParentReview[] = [
   {
     id: 'r1',
     quote:
-      '“The weekly WhatsApp report actually tells me what my daughter mastered and which chapter needs revision—without me chasing teachers before exams.”',
+      '“My son was quite weak in English and Maths basics before joining. Sir never rushed or scolded him—within months he started solving sums on his own.”',
     author: 'Sonal Shah',
-    role: 'Parent of Class 9 CBSE student',
+    role: 'Parent of Std 6 student · 4–6 PM Batch',
     starColor: '#B54624',
   },
   {
     id: 'r2',
     quote:
-      '“My son used to freeze during word problems. Now he explains geometry proofs to his younger sister at dinner. Genuinely the warmest teachers in town.”',
+      '“The digital Student Management App is brilliant. I check my daughter’s attendance and every Sunday test score directly on my phone without chasing anyone.”',
     author: 'Manish Parmar',
-    role: 'Parent of Class 7 & Class 4 students',
+    role: 'Parent of Std 8 & Std 4 students',
     starColor: '#4E67EB',
   },
   {
     id: 'r3',
     quote:
-      '“Small batch sizes make all the difference. Teachers immediately notice if a child looks confused instead of waiting until final exam results.”',
+      '“It genuinely feels like a family, not a strict factory. My son was thrilled to receive his Lilaba bag, diary, and file—and he works extra hard to win the topper shirt badge!”',
     author: 'Meera Kulkarni',
-    role: 'Parent of Class 10 student',
+    role: 'Parent of Std 9 student · 6–8 PM Batch',
     starColor: '#B54624',
   },
   {
     id: 'r4',
     quote:
-      '“We tried big branded coaching earlier, where my son just sat in the last bench. At Lilaba, he scored 94 in Accountancy and actually enjoyed going to class.”',
+      '“Having an AC classroom, real science lab, and reading library in a 10-student tuition batch is rare. Kids actually enjoy staying for the full two hours.”',
     author: 'Pranav Joshi',
-    role: 'Parent of Class 12 Commerce student',
+    role: 'Parent of Std 7 student',
     starColor: '#4E67EB',
   },
   {
     id: 'r5',
     quote:
-      '“Phone-free rooms, printed chapter notes, and Saturday remedial clinics before unit tests—worth every rupee for the peace of mind it gives working parents.”',
+      '“From Sports Day to Christmas celebrations, Lilaba builds confidence alongside marks. Sunday tests removed my daughter’s exam fear completely before Std 10.”',
     author: 'Anjali Trivedi',
-    role: 'Parent of Class 8 ICSE student',
+    role: 'Parent of Std 10 student',
     starColor: '#176646',
   },
   {
     id: 'r6',
     quote:
-      '“Our very first counselling visit won us over. My daughter met the Maths teacher, understood fractions with paper strips, and asked to join the same evening.”',
+      '“Our child also participated in his first inter-school science quiz thanks to Sir’s competition prep. Warm mentor, clear discipline, and total parent transparency.”',
     author: 'Ketan Solanki',
-    role: 'Parent of Class 5 student',
+    role: 'Parent of Std 5 student · 4–6 PM Batch',
     starColor: '#4E67EB',
   },
 ]
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: 'grades',
-    question: 'Which grades and school boards does Lilaba Education teach?',
+    id: 'grades-batch',
+    question: 'Which classes are taught and how do the mixed batches work?',
     answer:
-      'We run dedicated, separate batches for Classes 1 to 12 across CBSE, GSEB (English Medium), and ICSE (Std 1–8). Every batch follows its own board textbook and school exam calendar so students never get mixed syllabi.',
+      'We mentor students from 1st Standard to 10th Standard in small mixed batches of around 10 students each. Because every batch stays small, Sir guides each student individually according to their class syllabus and personal pace.',
   },
   {
-    id: 'batch-size',
-    question: 'How many students sit in one batch?',
+    id: 'timings-sunday',
+    question: 'What are the batch timings and weekly schedule?',
     answer:
-      'We strictly cap primary batches at 12 students and middle/board batches at 15 students. Once a batch fills up, we open a new time slot rather than adding extra benches—guaranteeing eye contact and daily notebook checks for every child.',
+      'Classes run Monday to Saturday in two convenient slots: 4:00 PM – 6:00 PM and 6:00 PM – 8:00 PM. Every Sunday is dedicated to weekly tests so students revise consistently and never feel last-minute exam pressure.',
   },
   {
-    id: 'enquiry',
-    question: 'How do I enquire about batch timings, syllabus, and admissions?',
+    id: 'weak-students',
+    question: 'My child is weak in basics—will they be able to keep up?',
     answer:
-      'Submit the quick enquiry form on this page or call our desk directly. Our academic coordinator calls back within 2 hours to share matching batch slots, fee options, and schedule an in-person centre visit with the subject mentor.',
+      'Absolutely. Teaching from the very basics is our biggest strength. We never rush weak students or create a strict, fearful classroom—Sir patiently rebuilds foundational concepts step by step in a healthy, family-like environment.',
   },
   {
-    id: 'behind',
-    question: 'What if my child has weak basics or misses classes due to illness?',
+    id: 'welcome-kit',
+    question: 'What does my child receive after taking admission?',
     answer:
-      'Every Saturday afternoon we hold dedicated bridge & catch-up clinics at no extra charge. If a student misses a topic or struggles with earlier-grade basics like fractions or algebra, a mentor walks them through it personally.',
+      'Right after admission, students receive a complete welcome kit: a Lilaba homework diary, personal study file, student bag, login access to our digital Student Management App, and eligibility for special topper shirt badges on Sunday tests.',
   },
   {
-    id: 'reports',
-    question: 'How will parents stay updated on tests and attendance?',
+    id: 'app-facilities',
+    question: 'How does the Student Management App work, and what campus facilities are available?',
     answer:
-      'Attendance alerts are shared daily if a student is absent, and every Sunday evening parents receive a concise weekly summary covering chapters taught, weekly test scores, and upcoming school exam prep.',
+      'Parents get access to our dedicated Student Management App to track daily attendance, Sunday test scores, and academic performance anytime. On campus, students learn in cool AC classrooms with access to our in-house library and practical science lab, plus Christmas, Sports Day, and competition prep.',
   },
   {
-    id: 'fees',
-    question: 'Are fees paid monthly or annually, and are sibling discounts available?',
+    id: 'annual-fees',
+    question: 'How does the fee structure work?',
     answer:
-      'We offer transparent monthly, quarterly, and annual payment plans with zero hidden study-material charges. Families enrolling two or more siblings receive a 15% fee concession automatically.',
-  },
-]
-
-export const IMPACT_METRICS: ImpactMetric[] = [
-  {
-    label: 'Students mentored',
-    to: 1200,
-    suffix: '+',
-    note: 'Across Classes 1 to 12 in Ahmedabad',
-  },
-  {
-    label: 'Highest board score',
-    to: 96.4,
-    decimals: 1,
-    suffix: '%',
-    note: 'CBSE & GSEB Class 10–12 aggregate',
-  },
-  {
-    label: 'Maximum batch cap',
-    to: 15,
-    suffix: '',
-    note: 'Strict seating limit per classroom',
-  },
-  {
-    label: 'Teaching legacy',
-    to: 14,
-    suffix: '+ yrs',
-    note: 'Consistent subject-specialist faculty',
-  },
-]
-
-export const TOPPER_HIGHLIGHTS: TopperHighlight[] = [
-  {
-    name: 'Aarav Patel',
-    score: '96.4%',
-    detail: 'Class 10 CBSE · 99 in Maths',
-    badgeBg: '#E4F3EB',
-    badgeText: '#14553A',
-  },
-  {
-    name: 'Diya Deshmukh',
-    score: '98 / 100',
-    detail: 'Class 12 GSEB Physics',
-    badgeBg: '#FDECE4',
-    badgeText: '#9B3A1B',
-  },
-  {
-    name: 'Rohan Shah',
-    score: '95.2%',
-    detail: 'Class 12 CBSE Commerce',
-    badgeBg: '#E6F0FE',
-    badgeText: '#214BB8',
-  },
-  {
-    name: 'Kavya Mehta',
-    score: '97 / 100',
-    detail: 'Class 10 CBSE Science',
-    badgeBg: '#EFE9FD',
-    badgeText: '#5833B0',
-  },
-  {
-    name: 'Pratham Joshi',
-    score: '94 / 100',
-    detail: 'Class 12 Accountancy',
-    badgeBg: '#E4F3EB',
-    badgeText: '#14553A',
-  },
-  {
-    name: 'Ananya Trivedi',
-    score: 'Gold Medal',
-    detail: 'SOF National Science Olympiad',
-    badgeBg: '#FDF3D7',
-    badgeText: '#7A5404',
-  },
-]
-
-export const BATCH_SCHEDULES: BatchScheduleTrack[] = [
-  {
-    id: 'primary',
-    tabLabel: 'Std 1–5',
-    gradePreset: 'Std 1–5',
-    title: 'Foundation Explorers Batch',
-    boardsLabel: 'CBSE · GSEB · ICSE',
-    monthlyFee: 2200,
-    annualMonthlyFee: 1950,
-    batchCap: 'Max 12 students',
-    mentorRatio: '1:12 mentor attention',
-    weeklySchedule: [
-      { days: 'Mon & Wed', focus: 'Mental Maths, tables & visual arithmetic' },
-      { days: 'Tue & Thu', focus: 'English grammar, reading fluency & EVS' },
-      { days: 'Friday', focus: 'Guided school homework & logic games' },
-      { days: 'Saturday', focus: 'Fun revision quiz & neat handwriting lab' },
-    ],
-    slots: [
-      { label: 'Afternoon Batch A', time: '3:30 PM – 5:00 PM', seatsLeft: 3 },
-      { label: 'Evening Batch B', time: '5:15 PM – 6:45 PM', seatsLeft: 5 },
-    ],
-    included: [
-      'Printed colourful concept worksheets',
-      'Daily school diary & homework check',
-      'Monthly parent notebook review',
-    ],
-  },
-  {
-    id: 'middle',
-    tabLabel: 'Std 6–8',
-    gradePreset: 'Std 6–8',
-    title: 'Middle School Mastery Batch',
-    boardsLabel: 'CBSE · GSEB · ICSE',
-    monthlyFee: 2800,
-    annualMonthlyFee: 2450,
-    batchCap: 'Max 14 students',
-    mentorRatio: '1:14 subject mentors',
-    weeklySchedule: [
-      { days: 'Mon, Wed & Fri', focus: 'Core Mathematics — Algebra & Geometry' },
-      { days: 'Tue & Thu', focus: 'Physics, Chemistry & Biology diagrams' },
-      { days: 'Friday Lab', focus: 'Live one-on-one doubt clearing desk' },
-      { days: 'Saturday', focus: 'Bi-weekly 40-mark chapter test + review' },
-    ],
-    slots: [
-      { label: 'Afternoon Batch A', time: '3:30 PM – 5:30 PM', seatsLeft: 4 },
-      { label: 'Evening Batch B', time: '5:30 PM – 7:30 PM', seatsLeft: 2 },
-    ],
-    included: [
-      'NCERT & board chapter summary notes',
-      'Sunday WhatsApp parent progress summary',
-      'Free Saturday catch-up bridge sessions',
-    ],
-  },
-  {
-    id: 'boards',
-    tabLabel: 'Std 9–10',
-    gradePreset: 'Std 9–10',
-    title: 'Board Excellence Topper Batch',
-    boardsLabel: 'Separate CBSE & GSEB Batches',
-    monthlyFee: 3600,
-    annualMonthlyFee: 3150,
-    batchCap: 'Max 15 students',
-    mentorRatio: 'Senior board examiners',
-    weeklySchedule: [
-      { days: 'Mon – Thu', focus: 'Maths & Science deep concept + step marking' },
-      { days: 'Friday', focus: 'English grammar, Social Science & map drills' },
-      { days: 'Saturday', focus: 'Timed board-pattern paper + error notebook' },
-      { days: 'Nov – Feb', focus: '3 full-syllabus prelim rounds & viva review' },
-    ],
-    slots: [
-      { label: 'Morning Batch A', time: '7:30 AM – 10:00 AM', seatsLeft: 3 },
-      { label: 'Afternoon Batch B', time: '3:30 PM – 6:00 PM', seatsLeft: 2 },
-      { label: 'Evening Batch C', time: '5:30 PM – 8:00 PM', seatsLeft: 4 },
-    ],
-    included: [
-      '10-year solved board question bank',
-      'Personalised error-tracking notebook',
-      'Weekly checked answer-sheet feedback',
-    ],
-  },
-  {
-    id: 'senior',
-    tabLabel: 'Std 11–12',
-    gradePreset: 'Std 11–12',
-    title: 'Science & Commerce Studio',
-    boardsLabel: 'PCM / PCB · Accounts & Economics',
-    monthlyFee: 4500,
-    annualMonthlyFee: 3950,
-    batchCap: 'Max 15 students',
-    mentorRatio: '10+ yr specialist faculty',
-    weeklySchedule: [
-      { days: 'Mon – Thu', focus: 'Physics / Chem / Maths or Accounts / Stats' },
-      { days: 'Friday', focus: 'Numerical problem-solving & case studies' },
-      { days: 'Saturday', focus: 'GUJCET / JEE / Board MCQ + descriptive test' },
-      { days: 'Sunday (Optional)', focus: 'Open mentoring & revision library hours' },
-    ],
-    slots: [
-      { label: 'Morning Science', time: '7:30 AM – 10:30 AM', seatsLeft: 3 },
-      { label: 'Evening Science', time: '5:00 PM – 8:00 PM', seatsLeft: 2 },
-      { label: 'Evening Commerce', time: '5:00 PM – 7:30 PM', seatsLeft: 5 },
-    ],
-    included: [
-      'Formula handbooks & assertion-reason modules',
-      'Chapter-wise board + entrance test series',
-      'Direct mentor doubt access before exams',
-    ],
+      'Tuition fees at Lilaba Education are structured on an annual basis and cover full Mon–Sat mentoring, Sunday tests, campus lab & library access, the student welcome kit, and our parent tracking app. Please submit an enquiry or visit our centre for complete annual admission details.',
   },
 ]
 
 export const FOOTER_COLUMNS = {
   programs: [
-    { label: 'Foundation (Std 1–5)', href: '#programs' },
-    { label: 'Middle School (Std 6–8)', href: '#programs' },
-    { label: 'Board Excellence (Std 9–10)', href: '#programs' },
-    { label: 'Science & Commerce (11–12)', href: '#programs' },
-    { label: 'Calm & Focus Lab', href: '#programs' },
+    { label: 'Basics & Primary (Std 1–5)', href: '#programs' },
+    { label: 'Middle School & Science Lab (6–8)', href: '#programs' },
+    { label: 'Std 9–10 & Competitions', href: '#programs' },
+    { label: 'AC Classrooms & Library', href: '#programs' },
+    { label: 'Celebrations & Shirt Badges', href: '#programs' },
   ],
   institute: [
-    { label: 'Our teaching method', href: '#why-lilaba' },
-    { label: 'How batches work', href: '#how-it-works' },
-    { label: 'Topper stories', href: '#stories' },
-    { label: 'Parent reviews', href: '#reviews' },
-    { label: 'Book a centre visit', href: '#enroll' },
+    { label: 'Why Lilaba Education', href: '#why-lilaba' },
+    { label: 'Batch Timings (4–6 & 6–8 PM)', href: '#batch-schedule' },
+    { label: 'Admission Welcome Kit', href: '#batch-schedule' },
+    { label: 'Student Management App', href: '#batch-schedule' },
+    { label: 'Parent Stories & Reviews', href: '#stories' },
   ],
   support: [
-    { label: 'Common questions', href: '#faq' },
-    { label: 'Batch timings', href: '#programs' },
-    { label: 'Sibling concession', href: '#faq' },
+    { label: 'Common Questions', href: '#faq' },
+    { label: 'Annual Admission Enquiry', href: '#enroll' },
+    { label: 'Sunday Weekly Tests', href: '#how-it-works' },
     { label: SITE_META.phone, href: `tel:${SITE_META.phone.replace(/\s+/g, '')}` },
     { label: SITE_META.email, href: `mailto:${SITE_META.email}` },
   ],

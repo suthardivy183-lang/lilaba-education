@@ -5,20 +5,19 @@ import { EditorialReveal } from './MotionPrimitives'
 import { LiquidButton } from './ui/liquid-glass-button'
 
 const CLASS_OPTIONS = [
-  'Std 1–5 (Foundation)',
-  'Std 6–8 (Middle School)',
-  'Std 9–10 (Board Prep)',
-  'Std 11–12 (Science / Commerce)',
-  'Calm & Focus / Olympiad Lab',
+  'Std 1 – 3 (Primary Basics)',
+  'Std 4 – 5 (Upper Primary)',
+  'Std 6 – 8 (Middle School + Lab)',
+  'Std 9 – 10 (Boards & Competitions)',
 ]
 
-const BOARD_OPTIONS = ['CBSE', 'GSEB', 'ICSE']
+const BATCH_SLOT_OPTIONS = ['4:00 PM – 6:00 PM', '6:00 PM – 8:00 PM']
 
 export function EnrollmentBanner() {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
-  const [studentClass, setStudentClass] = useState(CLASS_OPTIONS[1])
-  const [board, setBoard] = useState(BOARD_OPTIONS[0])
+  const [studentClass, setStudentClass] = useState(CLASS_OPTIONS[2])
+  const [preferredSlot, setPreferredSlot] = useState(BATCH_SLOT_OPTIONS[0])
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState(false)
@@ -67,22 +66,24 @@ export function EnrollmentBanner() {
               {/* Left Narrative Column */}
               <div className="lg:col-span-5 text-left">
                 <h2 className="font-display font-semibold text-[2.2rem] sm:text-[2.8rem] lg:text-[3.05rem] leading-[1.08] tracking-[-0.025em] text-[#FAF7F0]">
-                  Admission enquiry for the new session
+                  Admission enquiry for Std 1 to 10
                 </h2>
                 <p className="mt-4 text-[0.98rem] leading-[1.68] text-[#E6EFEA] max-w-[40ch]">
-                  Share your child’s class and board. Our academic coordinator will call you back
-                  with batch timings, fee structure, and a centre visit slot.
+                  Share your child’s standard and preferred slot (4–6 PM or 6–8 PM). Sir will call
+                  you back to share annual fee details and invite you to visit our AC classroom,
+                  science lab, and library.
                 </p>
                 <div className="mt-7 space-y-2 text-[0.9rem] text-[#E6EFEA]">
                   <p>
+                    <span className="font-semibold text-[#F2B830]">Batches:</span> 4:00–6:00 PM
+                    &amp; 6:00–8:00 PM (~10 students)
+                  </p>
+                  <p>
+                    <span className="font-semibold text-[#F2B830]">Schedule:</span> Mon–Sat Classes
+                    · Sunday Weekly Test
+                  </p>
+                  <p>
                     <span className="font-semibold text-[#F2B830]">Phone:</span> {SITE_META.phone}
-                  </p>
-                  <p>
-                    <span className="font-semibold text-[#F2B830]">Hours:</span> {SITE_META.timings}
-                  </p>
-                  <p>
-                    <span className="font-semibold text-[#F2B830]">Families:</span>{' '}
-                    {SITE_META.familiesCount} · {SITE_META.ratingScore}★ parent rating
                   </p>
                 </div>
               </div>
@@ -90,18 +91,16 @@ export function EnrollmentBanner() {
               {/* Right Inline Enquiry Form */}
               <div className="lg:col-span-7 lg:pl-6 lg:border-l lg:border-white/[0.14]">
                 {submitted ? (
-                  <div
-                    role="status"
-                    className="py-4 text-left"
-                  >
+                  <div role="status" className="py-4 text-left">
                     <CheckCircle2 className="w-9 h-9 text-[#F2B830] mb-4" />
                     <h3 className="font-display text-[1.65rem] font-semibold text-[#FAF7F0]">
                       Enquiry submitted for {name}
                     </h3>
                     <p className="mt-2.5 text-[0.95rem] leading-[1.65] text-[#E6EFEA] max-w-[46ch]">
-                      We have received your enquiry for <strong>{studentClass}</strong> ({board}).
-                      Our academic desk will reach out on <strong>{phone}</strong> within 2 working
-                      hours with batch timings and fee details.
+                      We have received your enquiry for <strong>{studentClass}</strong> (
+                      <strong>{preferredSlot}</strong>). Sir will contact you on{' '}
+                      <strong>{phone}</strong> shortly with annual fee details and a campus visit
+                      time.
                     </p>
                     <button
                       type="button"
@@ -117,11 +116,7 @@ export function EnrollmentBanner() {
                     </button>
                   </div>
                 ) : (
-                  <form
-                    onSubmit={handleSubmit}
-                    noValidate
-                    className="space-y-4 text-left"
-                  >
+                  <form onSubmit={handleSubmit} noValidate className="space-y-4 text-left">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label
@@ -170,7 +165,7 @@ export function EnrollmentBanner() {
                           htmlFor="enquiry-class"
                           className="block text-[0.84rem] font-semibold text-[#FAF7F0] mb-1.5"
                         >
-                          Student class
+                          Student standard (1st – 10th)
                         </label>
                         <select
                           id="enquiry-class"
@@ -188,16 +183,16 @@ export function EnrollmentBanner() {
 
                       <div>
                         <span className="block text-[0.84rem] font-semibold text-[#FAF7F0] mb-1.5">
-                          School board
+                          Preferred batch slot
                         </span>
                         <div className="flex gap-2">
-                          {BOARD_OPTIONS.map((opt) => (
+                          {BATCH_SLOT_OPTIONS.map((opt) => (
                             <button
                               key={opt}
                               type="button"
-                              onClick={() => setBoard(opt)}
-                              className={`flex-1 py-3 rounded-xl text-[0.88rem] font-semibold transition-colors cursor-pointer ${
-                                board === opt
+                              onClick={() => setPreferredSlot(opt)}
+                              className={`flex-1 py-3 px-2 rounded-xl text-[0.84rem] font-semibold transition-colors cursor-pointer ${
+                                preferredSlot === opt
                                   ? 'bg-[#F2B830] text-[#173E30]'
                                   : 'bg-[#102E23] border border-white/[0.2] text-[#FAF7F0] hover:bg-[#14392B]'
                               }`}
@@ -214,14 +209,14 @@ export function EnrollmentBanner() {
                         htmlFor="enquiry-message"
                         className="block text-[0.84rem] font-semibold text-[#FAF7F0] mb-1.5"
                       >
-                        Subjects or questions (optional)
+                        Child’s current basics or questions (optional)
                       </label>
                       <textarea
                         id="enquiry-message"
                         rows={2}
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        placeholder="e.g. Looking for Maths & Science evening batch timings and fee details"
+                        placeholder="e.g. Wants help from Maths basics and annual admission details"
                         className="w-full rounded-xl bg-[#102E23] border border-white/[0.2] px-4 py-3 text-[0.94rem] text-[#FAF7F0] placeholder:text-[#CFE0D7] focus:border-[#F2B830] focus:outline-none transition-colors resize-none"
                       />
                     </div>
@@ -234,7 +229,7 @@ export function EnrollmentBanner() {
 
                     <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <p className="text-[0.84rem] text-[#E6EFEA]">
-                        Callback within 2 hours · No spam, ever.
+                        Annual fee plan · Welcome kit &amp; parent app included
                       </p>
                       <LiquidButton
                         type="submit"

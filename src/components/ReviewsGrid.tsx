@@ -24,7 +24,7 @@ export function ReviewsGrid() {
                 ))}
               </div>
               <span className="text-[0.9rem] font-semibold text-[#1A211D]">
-                {SITE_META.ratingScore} from {SITE_META.reviewsCount}
+                {SITE_META.ratingScore} rated by Std 1–10 parents
               </span>
             </div>
           </EditorialReveal>

@@ -1,6 +1,6 @@
 # Lilaba Education
 
-Modern editorial website for **Lilaba Education** tuition classes (Std 1–12 · CBSE, GSEB & ICSE), built with React 19, TypeScript, Tailwind CSS v4, and Motion (`motion/react`).
+Modern editorial website for **Lilaba Education** — a warm, family-like tuition centre for **1st to 10th Standard** (~10 students per mixed batch, 4–6 PM & 6–8 PM, Mon–Sat classes + Sunday tests, AC classrooms, science lab, library, admission welcome kit, and digital student management app), built with React 19, TypeScript, Tailwind CSS v4, and Motion (`motion/react`).
 
 ## Highlights
 

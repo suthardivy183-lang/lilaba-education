@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { BarChart3, ShieldCheck, Sparkles, UserCheck } from 'lucide-react'
+import { Building2, HeartHandshake, Smartphone, Sparkles } from 'lucide-react'
 import { SHOWCASE_FEATURES, type ShowcaseFeature } from '../data/siteData'
 import { EDITORIAL_EASE } from '../lib/motion'
 import { EditorialReveal } from './MotionPrimitives'
@@ -7,9 +7,9 @@ import { SpotlightCard } from './ui/spotlight-card'
 
 const FEATURE_ICON_MAP: Record<ShowcaseFeature['id'], typeof Sparkles> = {
   adaptive: Sparkles,
-  mentors: UserCheck,
-  focused: ShieldCheck,
-  reports: BarChart3,
+  mentors: HeartHandshake,
+  focused: Building2,
+  reports: Smartphone,
 }
 
 export function MentorShowcase() {
@@ -17,16 +17,16 @@ export function MentorShowcase() {
     <section id="why-lilaba" className="bg-[#173E30] text-[#F7F5EE] py-20 sm:py-24 lg:py-28">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-          {/* Left Narrative + Classroom Photo */}
+          {/* Left Narrative + Male Mentor AC Classroom Photo */}
           <div className="lg:col-span-5">
             <EditorialReveal>
               <h2 className="font-display font-semibold text-[2.25rem] sm:text-[2.85rem] lg:text-[3.05rem] leading-[1.07] tracking-[-0.025em] text-[#FAF7F0]">
-                Built like a great teacher — patient, personal, present
+                Built like a family — patient, warm, personal
               </h2>
               <p className="mt-5 text-[0.98rem] leading-[1.68] text-[#CFE0D7] max-w-[44ch]">
-                Lilaba Education combines sunlit small-batch classrooms with attentive subject
-                mentors — so every child feels heard, understood, and steadily challenged without
-                exam panic.
+                Not a strict coaching hall. At Lilaba Education, one dedicated Sir mentors around
+                10 students per batch from the very basics inside comfortable AC classrooms — with
+                our own science lab, library, and parent tracking app.
               </p>
             </EditorialReveal>
 
@@ -34,19 +34,19 @@ export function MentorShowcase() {
               <figure className="relative overflow-hidden rounded-[22px] bg-[#113025]">
                 <img
                   src="/images/classroom-mentor.jpg"
-                  alt="Smiling mentor explaining a plant cell diagram on a whiteboard to a small batch of attentive students"
+                  alt="Friendly Indian male teacher warmly guiding a small mixed group of smiling students in an air-conditioned classroom with library shelves"
                   loading="lazy"
                   className="w-full aspect-[16/10] object-cover"
                 />
                 <figcaption className="px-5 py-3.5 bg-[#123327] text-[0.84rem] text-[#CFE0D7] flex items-center justify-between gap-4">
-                  <span>Morning &amp; Evening Batches · Navrangpura Campus</span>
-                  <span className="font-semibold text-[#F2B830]">Max 15 seats</span>
+                  <span>AC Classroom · 4–6 PM &amp; 6–8 PM · Mon–Sat</span>
+                  <span className="font-semibold text-[#F2B830]">~10 students</span>
                 </figcaption>
               </figure>
             </EditorialReveal>
           </div>
 
-          {/* Right 2x2 Deep-Sage Feature Cards */}
+          {/* Right 2x2 Deep-Sage Spotlight Cards */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 lg:pt-2">
             {SHOWCASE_FEATURES.map((feature, idx) => {
               const Icon = FEATURE_ICON_MAP[feature.id]
@@ -69,7 +69,7 @@ export function MentorShowcase() {
                       >
                         <Icon className="w-5 h-5 stroke-[2.2]" />
                       </span>
-                      <h3 className="font-display text-[1.28rem] font-semibold tracking-[-0.015em] text-[#FAF7F0] leading-snug">
+                      <h3 className="font-display text-[1.26rem] font-semibold tracking-[-0.015em] text-[#FAF7F0] leading-snug">
                         {feature.title}
                       </h3>
                     </div>

@@ -20,6 +20,7 @@ export function ResultsSpotlight() {
                   <AnimatedCounter
                     to={metric.to}
                     decimals={metric.decimals}
+                    prefix={metric.prefix}
                     suffix={metric.suffix}
                   />
                 </p>

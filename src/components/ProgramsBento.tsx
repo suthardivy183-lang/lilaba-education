@@ -9,16 +9,16 @@ interface ProgramsBentoProps {
   onSelectProgram: (program: ProgramItem) => void
 }
 
-const BOARD_FILTERS = ['All Tracks', 'CBSE', 'GSEB', 'ICSE'] as const
-type BoardFilter = (typeof BOARD_FILTERS)[number]
+const FILTER_TABS = ['All Highlights', 'Academics', 'Campus & Growth'] as const
+type FilterTab = (typeof FILTER_TABS)[number]
 
 export function ProgramsBento({ onSelectProgram }: ProgramsBentoProps) {
-  const [activeBoard, setActiveBoard] = useState<BoardFilter>('All Tracks')
+  const [activeTab, setActiveTab] = useState<FilterTab>('All Highlights')
 
   const filteredPrograms =
-    activeBoard === 'All Tracks'
+    activeTab === 'All Highlights'
       ? PROGRAMS
-      : PROGRAMS.filter((program) => program.boards.includes(activeBoard))
+      : PROGRAMS.filter((program) => program.categoryGroup === activeTab)
 
   const featuredTop = filteredPrograms.slice(0, 2)
   const secondaryBottom = filteredPrograms.slice(2)
@@ -30,34 +30,34 @@ export function ProgramsBento({ onSelectProgram }: ProgramsBentoProps) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <EditorialReveal>
             <h2 className="font-display font-semibold text-[2.3rem] sm:text-[2.95rem] lg:text-[3.25rem] leading-[1.06] tracking-[-0.025em] text-[#1A211D]">
-              Five learning tracks, one confident student
+              Five worlds, one confident student
             </h2>
           </EditorialReveal>
 
-          <EditorialReveal delay={0.1} className="lg:max-w-[36ch]">
+          <EditorialReveal delay={0.1} className="lg:max-w-[38ch]">
             <p className="text-[0.98rem] leading-[1.65] text-[#555F59]">
-              Every batch follows your child’s exact school board and grade rhythm — turning daily
-              doubts into lasting mastery.
+              Mixed Std 1–10 batches built around strong basics, hands-on science lab discovery,
+              competition prep, and joyful campus days.
             </p>
           </EditorialReveal>
         </div>
 
-        {/* Interactive Board Filter Tabs with Motion shared layoutId pill */}
+        {/* Interactive Filter Tabs with Motion shared layoutId pill */}
         <EditorialReveal delay={0.12} className="mb-9">
           <div
             role="tablist"
-            aria-label="Filter programs by school board"
+            aria-label="Filter Lilaba Education programs and campus life"
             className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-[#EFE9DC] p-1.5"
           >
-            {BOARD_FILTERS.map((board) => {
-              const isSelected = activeBoard === board
+            {FILTER_TABS.map((tab) => {
+              const isSelected = activeTab === tab
               return (
                 <button
-                  key={board}
+                  key={tab}
                   role="tab"
                   type="button"
                   aria-selected={isSelected}
-                  onClick={() => setActiveBoard(board)}
+                  onClick={() => setActiveTab(tab)}
                   className={`relative px-4 sm:px-5 py-2 text-[0.88rem] font-semibold rounded-full transition-colors duration-200 cursor-pointer ${
                     isSelected
                       ? 'bg-[#173E30] text-[#FAF7F0]'
@@ -66,12 +66,12 @@ export function ProgramsBento({ onSelectProgram }: ProgramsBentoProps) {
                 >
                   {isSelected && (
                     <motion.span
-                      layoutId="activeBoardPill"
+                      layoutId="activeProgramFilter"
                       transition={{ duration: 0.34, ease: EDITORIAL_EASE }}
                       className="absolute inset-0 rounded-full bg-[#173E30]"
                     />
                   )}
-                  <span className="relative z-10">{board}</span>
+                  <span className="relative z-10">{tab}</span>
                 </button>
               )
             })}
@@ -139,7 +139,7 @@ function ProgramCard({ program, large = false, delay = 0, onSelect }: ProgramCar
           className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.045]"
         />
         <div className="absolute top-4 right-4 rounded-full bg-[#FAF7F0]/95 px-3.5 py-1.5 text-[0.76rem] font-semibold text-[#173E30]">
-          {program.batchSize}
+          {program.badgeLabel}
         </div>
       </div>
 
@@ -151,7 +151,7 @@ function ProgramCard({ program, large = false, delay = 0, onSelect }: ProgramCar
             aria-hidden="true"
           />
           <span className="text-[0.8rem] font-semibold text-[#505A54]">
-            {program.grades} · {program.boards.join(', ')}
+            {program.subtitleTag}
           </span>
         </div>
 
@@ -172,10 +172,10 @@ function ProgramCard({ program, large = false, delay = 0, onSelect }: ProgramCar
             }}
             className="inline-flex items-center gap-2 text-[0.92rem] font-semibold text-[#173E30] group-hover:text-[#0F2A20] transition-colors cursor-pointer"
           >
-            Explore syllabus
+            Explore details
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
           </button>
-          <span className="text-[0.84rem] font-semibold text-[#5E6862]">{program.monthlyFee}</span>
+          <span className="text-[0.82rem] font-semibold text-[#5E6862]">Std 1–10</span>
         </div>
       </div>
     </motion.article>
