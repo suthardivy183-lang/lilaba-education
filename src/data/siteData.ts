@@ -106,7 +106,8 @@ export const SITE_META = {
   tagline:
     'A warm, family-like Std 1–10 tuition centre teaching from the very basics — with AC classrooms, science lab, library, Sunday tests, and our digital student tracking app.',
   address: 'Lilaba Education Campus · AC Classrooms, Science Lab & Library',
-  phone: '+91 98250 41280',
+  phone: '+91 99255 09687',
+  whatsappNumber: '919925509687',
   email: 'admissions@lilabaeducation.in',
   timings: 'Mon – Sat · 4:00 PM – 8:00 PM | Sunday: Weekly Test',
   batchTimingShort: '4:00 PM – 6:00 PM & 6:00 PM – 8:00 PM',

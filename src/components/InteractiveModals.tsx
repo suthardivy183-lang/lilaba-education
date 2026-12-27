@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Calendar, Check, CheckCircle2, Clock, Users, X } from 'lucide-react'
+import { Calendar, Check, CheckCircle2, Clock, MessageCircle, Phone, Users, X } from 'lucide-react'
 import { SITE_META, type ProgramItem } from '../data/siteData'
+import { submitEnquiry, type EnquirySubmitResult } from '../lib/enquiryService'
 import { EDITORIAL_EASE } from '../lib/motion'
 import { LiquidButton } from './ui/liquid-glass-button'
 
@@ -97,19 +98,20 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
   const [slot, setSlot] = useState(SLOT_OPTIONS[0])
   const [note, setNote] = useState('')
   const [error, setError] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [result, setResult] = useState<EnquirySubmitResult | null>(null)
 
   const grade = pickedGrade ?? presetGrade ?? GRADE_OPTIONS[2]
 
   const handleClose = () => {
-    setSubmitted(false)
+    setResult(null)
     setPickedGrade(null)
     setNote('')
     setError('')
     onClose()
   }
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
     if (!parentName.trim()) {
       setError('Please enter parent or student name.')
@@ -120,34 +122,68 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
       return
     }
     setError('')
-    setSubmitted(true)
+    setSubmitting(true)
+    const submitResult = await submitEnquiry({
+      name: parentName,
+      phone,
+      studentClass: grade,
+      preferredBatch: slot,
+      message: note,
+      source: 'Popup Enquiry Modal',
+    })
+    setSubmitting(false)
+    setResult(submitResult)
   }
 
   return (
     <ModalShell isOpen={isOpen} onClose={handleClose} title="Admission enquiry form">
       <div className="p-7 sm:p-9">
-        {submitted ? (
-          <div className="py-6 text-center">
+        {result ? (
+          <div className="py-4 text-center">
             <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#E4F3EB] text-[#173E30] mb-5">
               <CheckCircle2 className="w-7 h-7" />
             </span>
-            <h3 className="font-display text-[1.9rem] font-semibold text-[#1A211D]">
-              Enquiry received successfully
+            <h3 className="font-display text-[1.85rem] font-semibold text-[#1A211D]">
+              Enquiry ready for {parentName}
             </h3>
-            <p className="mt-3 text-[0.96rem] leading-[1.65] text-[#555F59] max-w-[42ch] mx-auto">
-              Thank you, <strong className="text-[#1A211D]">{parentName}</strong>. Sir will reach
-              out on <strong className="text-[#1A211D]">{phone}</strong> to discuss{' '}
-              <strong>{grade}</strong> annual admission details and seat availability in the{' '}
-              <strong>{slot}</strong> batch.
+            <p className="mt-3 text-[0.95rem] leading-[1.65] text-[#555F59] max-w-[44ch] mx-auto">
+              {result.sheetSaved
+                ? `Your ${grade} (${slot}) enquiry has been saved to our admissions sheet. Tap below to message Sir directly on WhatsApp for a quick reply.`
+                : `Your ${grade} (${slot}) enquiry details are ready. Tap below to send them straight to Sir on WhatsApp (${SITE_META.phone}) for an immediate reply.`}
             </p>
-            <div className="mt-6 rounded-2xl bg-white border border-[#EAE2D3] p-5 text-left text-[0.88rem] text-[#555F59] space-y-1.5">
+
+            <div className="mt-6 flex flex-col gap-3">
+              <a
+                href={result.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2.5 min-h-[50px] rounded-full bg-[#173E30] hover:bg-[#113025] text-[#FAF7F0] font-semibold text-[0.96rem] px-6 py-3.5 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 fill-current" />
+                Message Sir on WhatsApp
+              </a>
+
+              <a
+                href={`tel:${SITE_META.phone.replace(/\s+/g, '')}`}
+                className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full bg-white hover:bg-[#EFE8DA] border border-[#E2D9C8] text-[#1A211D] font-semibold text-[0.94rem] px-6 py-3 transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#173E30]" />
+                Call Sir: {SITE_META.phone}
+              </a>
+            </div>
+
+            <div className="mt-6 rounded-2xl bg-white border border-[#EAE2D3] p-4 text-left text-[0.86rem] text-[#555F59] space-y-1">
               <p className="font-semibold text-[#1A211D]">{SITE_META.brandName}</p>
-              <p>{SITE_META.address}</p>
               <p>{SITE_META.timings}</p>
             </div>
-            <LiquidButton variant="forest" size="md" onClick={handleClose} className="mt-7 px-9">
-              Done
-            </LiquidButton>
+
+            <button
+              type="button"
+              onClick={handleClose}
+              className="mt-5 min-h-[44px] px-6 py-2 text-[0.9rem] font-semibold text-[#505A54] hover:text-[#1A211D] cursor-pointer"
+            >
+              Close window
+            </button>
           </div>
         ) : (
           <div>
@@ -191,7 +227,7 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 98250 00000"
+                    placeholder="10-digit mobile number"
                     className="w-full rounded-xl bg-white border border-[#DDD4C4] px-4 py-3 text-[0.94rem] text-[#1A211D] placeholder:text-[#66706A] focus:border-[#173E30] focus:outline-none"
                   />
                 </div>
@@ -264,8 +300,14 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
                 </p>
               )}
 
-              <LiquidButton type="submit" variant="forest" size="lg" className="w-full">
-                Submit admission enquiry
+              <LiquidButton
+                type="submit"
+                variant="forest"
+                size="lg"
+                disabled={submitting}
+                className="w-full disabled:opacity-70"
+              >
+                {submitting ? 'Saving enquiry...' : 'Submit admission enquiry'}
               </LiquidButton>
             </form>
           </div>

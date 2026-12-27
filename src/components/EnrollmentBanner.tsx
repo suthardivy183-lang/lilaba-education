@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, MessageCircle, Phone } from 'lucide-react'
 import { SITE_META } from '../data/siteData'
+import { submitEnquiry, type EnquirySubmitResult } from '../lib/enquiryService'
 import { BrandLogoMark } from './EditorialIcons'
 import { EditorialReveal } from './MotionPrimitives'
 import { LiquidButton } from './ui/liquid-glass-button'
@@ -21,9 +22,10 @@ export function EnrollmentBanner() {
   const [preferredSlot, setPreferredSlot] = useState(BATCH_SLOT_OPTIONS[0])
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [result, setResult] = useState<EnquirySubmitResult | null>(null)
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
 
     if (!name.trim()) {
@@ -36,7 +38,17 @@ export function EnrollmentBanner() {
     }
 
     setError('')
-    setSubmitted(true)
+    setSubmitting(true)
+    const submitResult = await submitEnquiry({
+      name,
+      phone,
+      studentClass,
+      preferredBatch: preferredSlot,
+      message,
+      source: 'Inline Enquiry Form',
+    })
+    setSubmitting(false)
+    setResult(submitResult)
   }
 
   return (
@@ -94,35 +106,61 @@ export function EnrollmentBanner() {
                     <span className="font-semibold text-[#F2B830]">Schedule:</span> Mon–Sat Classes
                     · Sunday Weekly Test
                   </p>
-                  <p>
-                    <span className="font-semibold text-[#F2B830]">Phone:</span> {SITE_META.phone}
+                  <p className="flex flex-wrap items-center gap-x-2">
+                    <span className="font-semibold text-[#F2B830]">Call / WhatsApp Sir:</span>
+                    <a
+                      href={`tel:${SITE_META.phone.replace(/\s+/g, '')}`}
+                      className="inline-flex items-center min-h-[44px] py-2 -my-2 underline decoration-[#F2B830]/60 underline-offset-4 hover:text-[#F2B830]"
+                    >
+                      {SITE_META.phone}
+                    </a>
                   </p>
                 </div>
               </div>
 
               {/* Right Inline Enquiry Form */}
               <div className="lg:col-span-7 lg:pl-6 lg:border-l lg:border-white/[0.14]">
-                {submitted ? (
+                {result ? (
                   <div role="status" className="py-4 text-left">
-                    <CheckCircle2 className="w-9 h-9 text-[#F2B830] mb-4" />
-                    <h3 className="font-display text-[1.65rem] font-semibold text-[#FAF7F0]">
-                      Enquiry submitted for {name}
+                    <CheckCircle2 className="w-10 h-10 text-[#F2B830] mb-4" />
+                    <h3 className="font-display text-[1.75rem] font-semibold text-[#FAF7F0]">
+                      Enquiry ready for {name}
                     </h3>
-                    <p className="mt-2.5 text-[0.95rem] leading-[1.65] text-[#E6EFEA] max-w-[46ch]">
-                      We have received your enquiry for <strong>{studentClass}</strong> (
-                      <strong>{preferredSlot}</strong>). Sir will contact you on{' '}
-                      <strong>{phone}</strong> shortly with annual fee details and a campus visit
-                      time.
+                    <p className="mt-2.5 text-[0.95rem] leading-[1.65] text-[#E6EFEA] max-w-[48ch]">
+                      {result.sheetSaved
+                        ? `Your enquiry for ${studentClass} (${preferredSlot}) has been saved to our admissions register. Tap below to send your details straight to Sir on WhatsApp for an instant reply.`
+                        : `Your enquiry for ${studentClass} (${preferredSlot}) is formatted and ready. Tap below to send it directly to Sir on WhatsApp (${SITE_META.phone}) for an immediate reply.`}
                     </p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-3.5">
+                      <a
+                        href={result.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2.5 min-h-[48px] rounded-full bg-[#F2B830] hover:bg-[#E5A71D] text-[#173E30] font-bold text-[0.95rem] px-7 py-3.5 transition-colors"
+                      >
+                        <MessageCircle className="w-4 h-4 fill-current" />
+                        Message Sir on WhatsApp
+                      </a>
+
+                      <a
+                        href={`tel:${SITE_META.phone.replace(/\s+/g, '')}`}
+                        className="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full bg-white/[0.12] hover:bg-white/[0.2] border border-white/[0.2] text-[#FAF7F0] font-semibold text-[0.92rem] px-6 py-3.5 transition-colors"
+                      >
+                        <Phone className="w-4 h-4" />
+                        Call {SITE_META.phone}
+                      </a>
+                    </div>
+
                     <button
                       type="button"
                       onClick={() => {
-                        setSubmitted(false)
+                        setResult(null)
                         setName('')
                         setPhone('')
                         setMessage('')
                       }}
-                      className="mt-6 rounded-full bg-white/[0.14] hover:bg-white/[0.22] text-[#FAF7F0] text-[0.88rem] font-semibold px-5 py-2.5 transition-colors cursor-pointer"
+                      className="mt-5 min-h-[44px] py-2 text-[0.88rem] font-semibold text-[#D7E6DF] hover:text-[#FAF7F0] underline underline-offset-4 cursor-pointer"
                     >
                       Submit another enquiry
                     </button>
@@ -165,7 +203,7 @@ export function EnrollmentBanner() {
                             setPhone(e.target.value)
                             if (error) setError('')
                           }}
-                          placeholder="+91 98250 00000"
+                          placeholder="10-digit mobile number"
                           className="w-full rounded-xl bg-[#102E23] border border-white/[0.2] px-4 py-3 text-[0.94rem] text-[#FAF7F0] placeholder:text-[#CFE0D7] focus:border-[#F2B830] focus:outline-none transition-colors"
                         />
                       </div>
@@ -203,7 +241,7 @@ export function EnrollmentBanner() {
                               key={opt}
                               type="button"
                               onClick={() => setPreferredSlot(opt)}
-                              className={`flex-1 py-3 px-2 rounded-xl text-[0.84rem] font-semibold transition-colors cursor-pointer ${
+                              className={`flex-1 min-h-[46px] py-3 px-2 rounded-xl text-[0.84rem] font-semibold transition-colors cursor-pointer ${
                                 preferredSlot === opt
                                   ? 'bg-[#F2B830] text-[#173E30]'
                                   : 'bg-[#102E23] border border-white/[0.2] text-[#FAF7F0] hover:bg-[#14392B]'
@@ -241,15 +279,16 @@ export function EnrollmentBanner() {
 
                     <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <p className="text-[0.84rem] text-[#E6EFEA]">
-                        Annual fee plan · Welcome kit &amp; parent app included
+                        Saves enquiry &amp; connects you directly with Sir on WhatsApp
                       </p>
                       <LiquidButton
                         type="submit"
                         variant="gold"
                         size="md"
-                        className="font-bold px-8 shrink-0"
+                        disabled={submitting}
+                        className="font-bold px-8 shrink-0 disabled:opacity-70"
                       >
-                        Submit enquiry
+                        {submitting ? 'Saving enquiry...' : 'Submit enquiry'}
                       </LiquidButton>
                     </div>
                   </form>
