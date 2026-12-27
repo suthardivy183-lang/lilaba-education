@@ -28,6 +28,7 @@ function doPost(e) {
         'Preferred Batch',
         'Message',
         'Source',
+        'Status',
       ]);
     }
 
@@ -39,6 +40,7 @@ function doPost(e) {
       data.preferredBatch || '',
       data.message || '',
       data.source || 'Website',
+      'New',
     ]);
 
     return ContentService.createTextOutput(
