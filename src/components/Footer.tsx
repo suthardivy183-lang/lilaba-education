@@ -11,10 +11,15 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <a href="#" className="inline-flex items-center gap-3">
-              <BrandLogoMark className="w-9 h-9" />
-              <span className="font-display text-[1.22rem] font-semibold tracking-[-0.02em] text-[#1A211D]">
-                {SITE_META.brandName}
+            <a href="#" className="inline-flex items-center gap-3.5">
+              <BrandLogoMark className="w-13 h-13" />
+              <span className="flex flex-col leading-tight">
+                <span className="font-display text-[1.28rem] font-semibold tracking-[-0.02em] text-[#1A211D]">
+                  {SITE_META.brandName}
+                </span>
+                <span className="text-[0.76rem] font-semibold tracking-[0.04em] text-[#505A54] mt-0.5">
+                  {SITE_META.motto}
+                </span>
               </span>
             </a>
             <p className="mt-4 text-[0.92rem] leading-[1.66] text-[#555F59] max-w-[34ch]">

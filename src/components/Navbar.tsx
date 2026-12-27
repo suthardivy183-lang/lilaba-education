@@ -42,11 +42,16 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
         <a
           href="#"
           className="inline-flex items-center gap-3 min-h-[44px] py-1 group focus-visible:rounded-lg"
-          aria-label={`${SITE_META.brandName} home`}
+          aria-label={`${SITE_META.brandName} — ${SITE_META.motto}`}
         >
-          <BrandLogoMark className="w-9 h-9 transition-transform duration-300 group-hover:scale-105" />
-          <span className="font-display text-[1.22rem] font-semibold tracking-[-0.02em] text-[#1A211D]">
-            {SITE_META.brandName}
+          <BrandLogoMark className="w-11 h-11 transition-transform duration-300 group-hover:scale-105" />
+          <span className="flex flex-col leading-tight">
+            <span className="font-display text-[1.18rem] sm:text-[1.24rem] font-semibold tracking-[-0.02em] text-[#1A211D]">
+              {SITE_META.brandName}
+            </span>
+            <span className="text-[0.72rem] font-semibold tracking-[0.04em] text-[#505A54]">
+              {SITE_META.motto}
+            </span>
           </span>
         </a>
 

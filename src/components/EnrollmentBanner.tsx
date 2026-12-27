@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import { SITE_META } from '../data/siteData'
+import { BrandLogoMark } from './EditorialIcons'
 import { EditorialReveal } from './MotionPrimitives'
 import { LiquidButton } from './ui/liquid-glass-button'
 
@@ -65,6 +66,17 @@ export function EnrollmentBanner() {
             <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Left Narrative Column */}
               <div className="lg:col-span-5 text-left">
+                <div className="inline-flex items-center gap-3 mb-5">
+                  <BrandLogoMark className="w-12 h-12" />
+                  <div className="leading-tight">
+                    <p className="font-display text-[1.05rem] font-semibold text-[#FAF7F0]">
+                      {SITE_META.brandName}
+                    </p>
+                    <p className="text-[0.76rem] font-semibold text-[#F2B830]">
+                      {SITE_META.motto}
+                    </p>
+                  </div>
+                </div>
                 <h2 className="font-display font-semibold text-[2.2rem] sm:text-[2.8rem] lg:text-[3.05rem] leading-[1.08] tracking-[-0.025em] text-[#FAF7F0]">
                   Admission enquiry for Std 1 to 10
                 </h2>

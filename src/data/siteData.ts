@@ -102,6 +102,7 @@ export interface FaqItem {
 
 export const SITE_META = {
   brandName: 'Lilaba Education',
+  motto: 'A Step Towards Perfection',
   tagline:
     'A warm, family-like Std 1–10 tuition centre teaching from the very basics — with AC classrooms, science lab, library, Sunday tests, and our digital student tracking app.',
   address: 'Lilaba Education Campus · AC Classrooms, Science Lab & Library',

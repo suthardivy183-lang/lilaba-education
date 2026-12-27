@@ -1,20 +1,11 @@
-export function BrandLogoMark({ className = 'w-9 h-9' }: { className?: string }) {
+export function BrandLogoMark({ className = 'w-11 h-11' }: { className?: string }) {
   return (
-    <span
-      className={`inline-flex items-center justify-center rounded-[11px] bg-[#173E30] text-[#FAF7F0] shadow-xs ${className}`}
+    <img
+      src="/images/lilaba-logo.png"
+      alt=""
       aria-hidden="true"
-    >
-      <svg viewBox="0 0 32 32" fill="none" className="w-5 h-5">
-        <path
-          d="M10 8V23.5H23"
-          stroke="currentColor"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="21.5" cy="10.5" r="3" fill="#F2B830" />
-      </svg>
-    </span>
+      className={`rounded-full object-contain shrink-0 drop-shadow-xs ${className}`}
+    />
   )
 }
 
