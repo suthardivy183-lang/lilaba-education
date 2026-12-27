@@ -104,7 +104,10 @@ export default function App() {
 
           <Footer />
 
-          <FloatingQuickDock onOpenEnquiry={() => openBooking()} />
+          <FloatingQuickDock
+            onOpenEnquiry={() => openBooking()}
+            hidden={bookingOpen || Boolean(selectedProgram) || tourOpen}
+          />
 
           <EnquiryModal
             isOpen={bookingOpen}

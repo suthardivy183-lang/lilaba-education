@@ -47,7 +47,7 @@ export function ProgramsBento({ onSelectProgram }: ProgramsBentoProps) {
           <div
             role="tablist"
             aria-label="Filter Lilaba Education programs and campus life"
-            className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-[#EFE9DC] p-1.5"
+            className="flex flex-wrap sm:inline-flex items-center gap-1.5 rounded-[20px] sm:rounded-full bg-[#EFE9DC] p-1.5"
           >
             {FILTER_TABS.map((tab) => {
               const isSelected = activeTab === tab
@@ -58,7 +58,7 @@ export function ProgramsBento({ onSelectProgram }: ProgramsBentoProps) {
                   type="button"
                   aria-selected={isSelected}
                   onClick={() => setActiveTab(tab)}
-                  className={`relative px-4 sm:px-5 py-2 text-[0.88rem] font-semibold rounded-full transition-colors duration-200 cursor-pointer ${
+                  className={`relative flex-1 sm:flex-none px-4 sm:px-5 min-h-[44px] py-2.5 text-[0.88rem] font-semibold rounded-[15px] sm:rounded-full transition-colors duration-200 cursor-pointer ${
                     isSelected
                       ? 'bg-[#173E30] text-[#FAF7F0]'
                       : 'text-[#48524C] hover:text-[#1A211D]'
@@ -68,10 +68,10 @@ export function ProgramsBento({ onSelectProgram }: ProgramsBentoProps) {
                     <motion.span
                       layoutId="activeProgramFilter"
                       transition={{ duration: 0.34, ease: EDITORIAL_EASE }}
-                      className="absolute inset-0 rounded-full bg-[#173E30]"
+                      className="absolute inset-0 rounded-[15px] sm:rounded-full bg-[#173E30]"
                     />
                   )}
-                  <span className="relative z-10">{tab}</span>
+                  <span className="relative z-10 whitespace-nowrap">{tab}</span>
                 </button>
               )
             })}
@@ -163,14 +163,14 @@ function ProgramCard({ program, large = false, delay = 0, onSelect }: ProgramCar
           {program.summary}
         </p>
 
-        <div className="mt-6 pt-4 border-t border-[#F2ECE0] flex items-center justify-between gap-4">
+        <div className="mt-6 pt-3 border-t border-[#F2ECE0] flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation()
               onSelect(program)
             }}
-            className="inline-flex items-center gap-2 text-[0.92rem] font-semibold text-[#173E30] group-hover:text-[#0F2A20] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[44px] py-2 -my-1 text-[0.92rem] font-semibold text-[#173E30] group-hover:text-[#0F2A20] transition-colors cursor-pointer"
           >
             Explore details
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

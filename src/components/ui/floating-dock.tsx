@@ -6,10 +6,12 @@ import { LiquidButton } from './liquid-glass-button'
 
 interface FloatingQuickDockProps {
   onOpenEnquiry: () => void
+  hidden?: boolean
 }
 
 /**
- * 21st.dev-style top reading progress bar + floating Liquid Glass quick action dock.
+ * 21st.dev-style top reading progress bar + smart floating Liquid Glass quick action dock.
+ * Automatically hides when a modal is open or when the inline #enroll form is already on screen.
  */
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll()
@@ -28,15 +30,31 @@ export function ScrollProgressBar() {
   )
 }
 
-export function FloatingQuickDock({ onOpenEnquiry }: FloatingQuickDockProps) {
-  const [visible, setVisible] = useState(false)
+export function FloatingQuickDock({ onOpenEnquiry, hidden = false }: FloatingQuickDockProps) {
+  const [pastHero, setPastHero] = useState(false)
+  const [enrollInView, setEnrollInView] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 520)
+    const onScroll = () => setPastHero(window.scrollY > 560)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    const target = document.getElementById('enroll')
+    if (!target || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setEnrollInView(entries.some((e) => e.isIntersecting))
+      },
+      { threshold: 0.15 },
+    )
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [])
+
+  const visible = pastHero && !enrollInView && !hidden
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -49,14 +67,14 @@ export function FloatingQuickDock({ onOpenEnquiry }: FloatingQuickDockProps) {
           initial={{ opacity: 0, y: 24, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.94 }}
-          transition={{ duration: 0.32, ease: EDITORIAL_EASE }}
-          className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 flex items-center gap-2.5"
+          transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+          className="fixed bottom-4 right-4 sm:bottom-7 sm:right-7 z-40 flex items-center gap-2"
         >
           <LiquidButton
             variant="forest"
             size="sm"
             onClick={onOpenEnquiry}
-            className="px-5 py-3 shadow-card-lifted"
+            className="min-h-[44px] px-4 sm:px-5 py-2.5 text-[0.86rem] sm:text-[0.9rem] shadow-card-lifted"
           >
             <MessageSquareText className="w-4 h-4" />
             <span>Quick enquiry</span>

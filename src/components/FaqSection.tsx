@@ -32,7 +32,7 @@ export function FaqSection({ onOpenBooking }: FaqSectionProps) {
             <button
               type="button"
               onClick={onOpenBooking}
-              className="mt-6 inline-flex items-center gap-2 text-[0.95rem] font-semibold text-[#173E30] hover:text-[#0F2A20] group cursor-pointer"
+              className="mt-5 inline-flex items-center gap-2 min-h-[44px] py-2 text-[0.95rem] font-semibold text-[#173E30] hover:text-[#0F2A20] group cursor-pointer"
             >
               Talk to Sir
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

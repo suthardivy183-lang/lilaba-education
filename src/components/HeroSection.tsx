@@ -48,10 +48,10 @@ export function HeroSection({ onOpenBooking, onOpenTour }: HeroSectionProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, ease: EDITORIAL_EASE }}
-              className="inline-flex items-center gap-2 text-[0.88rem] font-medium text-[#46514B] mb-5"
+              className="inline-flex items-center gap-2 text-[0.86rem] sm:text-[0.88rem] font-medium text-[#46514B] mb-5"
             >
               <span className="w-2 h-2 rounded-full bg-[#A84321] shrink-0" aria-hidden="true" />
-              <span>Std 1–10 · ~10 Students/Batch · AC Classrooms &amp; Lab</span>
+              <span>Std 1–10 · ~10/Batch · AC Rooms &amp; Lab</span>
             </motion.p>
 
             <h1 className="font-display font-semibold text-[2.5rem] sm:text-[3.25rem] lg:text-[3.4rem] xl:text-[3.8rem] leading-[1.07] tracking-[-0.03em] text-[#1A211D] [text-wrap:initial]">

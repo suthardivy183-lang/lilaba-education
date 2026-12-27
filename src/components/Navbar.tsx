@@ -41,7 +41,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-[76px] flex items-center justify-between gap-6">
         <a
           href="#"
-          className="inline-flex items-center gap-3 group focus-visible:rounded-lg"
+          className="inline-flex items-center gap-3 min-h-[44px] py-1 group focus-visible:rounded-lg"
           aria-label={`${SITE_META.brandName} home`}
         >
           <BrandLogoMark className="w-9 h-9 transition-transform duration-300 group-hover:scale-105" />

@@ -65,11 +65,11 @@ export function BatchScheduleExplorer({ onEnquireBatch }: BatchScheduleExplorerP
           </EditorialReveal>
         </div>
 
-        {/* Motion Shared layoutId Tabs */}
+        {/* Motion Shared layoutId Tabs — clean segmented control on mobile, pill bar on desktop */}
         <div
           role="tablist"
           aria-label="Explore batch timings, welcome kit, and digital parent app"
-          className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-[#F3EDE1] p-1.5 mb-8"
+          className="grid grid-cols-1 sm:inline-flex sm:flex-wrap items-center gap-1.5 rounded-[20px] sm:rounded-full bg-[#F3EDE1] p-1.5 mb-8"
         >
           {EXPLORER_TABS.map((tab) => {
             const active = tab.id === activeTab
@@ -80,7 +80,7 @@ export function BatchScheduleExplorer({ onEnquireBatch }: BatchScheduleExplorerP
                 type="button"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative px-5 py-2.5 text-[0.9rem] font-semibold rounded-full transition-colors duration-200 cursor-pointer ${
+                className={`relative w-full sm:w-auto px-5 min-h-[44px] py-2.5 text-[0.9rem] font-semibold rounded-[15px] sm:rounded-full transition-colors duration-200 cursor-pointer text-center ${
                   active
                     ? 'bg-[#173E30] text-[#FAF7F0]'
                     : 'text-[#48524C] hover:text-[#1A211D]'
@@ -90,7 +90,7 @@ export function BatchScheduleExplorer({ onEnquireBatch }: BatchScheduleExplorerP
                   <motion.span
                     layoutId="activeLilabaExplorerTab"
                     transition={{ duration: 0.34, ease: EDITORIAL_EASE }}
-                    className="absolute inset-0 rounded-full bg-[#173E30]"
+                    className="absolute inset-0 rounded-[15px] sm:rounded-full bg-[#173E30]"
                   />
                 )}
                 <span className="relative z-10">{tab.label}</span>

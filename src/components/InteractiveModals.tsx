@@ -151,10 +151,10 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
           </div>
         ) : (
           <div>
-            <p className="text-[0.82rem] font-semibold text-[#9B3A1B] mb-2">
+            <p className="text-[0.82rem] font-semibold text-[#9B3A1B] mb-2 pr-12">
               Std 1–10 Admission Enquiry · {SITE_META.brandName}
             </p>
-            <h3 className="font-display text-[1.85rem] sm:text-[2.1rem] leading-tight text-[#1A211D] pr-10">
+            <h3 className="font-display text-[1.75rem] sm:text-[2.1rem] leading-tight text-[#1A211D] pr-12">
               Enquire about batches &amp; annual admission
             </h3>
             <p className="mt-2 text-[0.94rem] text-[#555F59]">
@@ -207,7 +207,7 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
                       key={opt}
                       type="button"
                       onClick={() => setPickedGrade(opt)}
-                      className={`px-4 py-2 rounded-full text-[0.86rem] font-semibold transition-colors cursor-pointer ${
+                      className={`px-4 min-h-[42px] py-2 rounded-full text-[0.86rem] font-semibold transition-colors cursor-pointer ${
                         grade === opt
                           ? 'bg-[#173E30] text-[#FAF7F0]'
                           : 'bg-white border border-[#E3DACB] text-[#4A544E] hover:border-[#173E30]'
@@ -432,10 +432,10 @@ export function ClassTourModal({ isOpen, onClose, onOpenBooking }: ClassTourModa
   return (
     <ModalShell isOpen={isOpen} onClose={onClose} title="Inside a Lilaba Education week">
       <div className="p-7 sm:p-9">
-        <p className="text-[0.82rem] font-semibold text-[#9B3A1B] mb-2">
+        <p className="text-[0.82rem] font-semibold text-[#9B3A1B] mb-2 pr-12">
           Mon–Sat Classes · Sunday Test Day
         </p>
-        <h3 className="font-display text-[1.9rem] leading-tight text-[#1A211D] pr-8">
+        <h3 className="font-display text-[1.8rem] sm:text-[1.9rem] leading-tight text-[#1A211D] pr-12">
           Inside a week at Lilaba Education
         </h3>
 
