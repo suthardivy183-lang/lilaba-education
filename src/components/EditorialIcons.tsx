@@ -1,9 +1,10 @@
 export function BrandLogoMark({ className = 'w-11 h-11' }: { className?: string }) {
   return (
     <img
-      src="/images/lilaba-logo.png"
+      src="/images/lilaba-logo.webp"
       alt=""
       aria-hidden="true"
+      decoding="async"
       className={`rounded-full object-contain shrink-0 drop-shadow-xs ${className}`}
     />
   )

@@ -97,6 +97,7 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
   const [pickedGrade, setPickedGrade] = useState<string | null>(null)
   const [slot, setSlot] = useState(SLOT_OPTIONS[0])
   const [note, setNote] = useState('')
+  const [honeypot, setHoneypot] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [result, setResult] = useState<EnquirySubmitResult | null>(null)
@@ -107,6 +108,7 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
     setResult(null)
     setPickedGrade(null)
     setNote('')
+    setHoneypot('')
     setError('')
     onClose()
   }
@@ -129,9 +131,18 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
       studentClass: grade,
       preferredBatch: slot,
       message: note,
+      honeypot,
       source: 'Popup Enquiry Modal',
     })
     setSubmitting(false)
+
+    if (submitResult.rateLimited) {
+      setError(
+        `Your previous enquiry was just saved. Please wait ${submitResult.cooldownSeconds}s before sending another.`,
+      )
+      return
+    }
+
     setResult(submitResult)
   }
 
@@ -198,6 +209,19 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+              {/* Invisible honeypot field to block automated spam bots */}
+              <div aria-hidden="true" className="hidden">
+                <label htmlFor="modal-company-website">Website</label>
+                <input
+                  id="modal-company-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
@@ -483,8 +507,9 @@ export function ClassTourModal({ isOpen, onClose, onOpenBooking }: ClassTourModa
 
         <div className="mt-5 overflow-hidden rounded-[20px]">
           <img
-            src="/images/classroom-mentor.jpg"
+            src="/images/classroom-mentor.webp"
             alt="Friendly Indian male teacher mentoring a small mixed batch of students in an AC classroom"
+            decoding="async"
             className="w-full aspect-[16/9] object-cover"
           />
         </div>

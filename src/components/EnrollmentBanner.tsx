@@ -21,6 +21,7 @@ export function EnrollmentBanner() {
   const [studentClass, setStudentClass] = useState(CLASS_OPTIONS[2])
   const [preferredSlot, setPreferredSlot] = useState(BATCH_SLOT_OPTIONS[0])
   const [message, setMessage] = useState('')
+  const [honeypot, setHoneypot] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [result, setResult] = useState<EnquirySubmitResult | null>(null)
@@ -45,9 +46,18 @@ export function EnrollmentBanner() {
       studentClass,
       preferredBatch: preferredSlot,
       message,
+      honeypot,
       source: 'Inline Enquiry Form',
     })
     setSubmitting(false)
+
+    if (submitResult.rateLimited) {
+      setError(
+        `Your previous enquiry was just saved. Please wait ${submitResult.cooldownSeconds}s before submitting another.`,
+      )
+      return
+    }
+
     setResult(submitResult)
   }
 
@@ -167,6 +177,19 @@ export function EnrollmentBanner() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="space-y-4 text-left">
+                    {/* Invisible honeypot field to block automated spam bots */}
+                    <div aria-hidden="true" className="hidden">
+                      <label htmlFor="enquiry-company-website">Website</label>
+                      <input
+                        id="enquiry-company-website"
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label

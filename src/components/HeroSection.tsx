@@ -161,7 +161,9 @@ export function HeroSection({ onOpenBooking, onOpenTour }: HeroSectionProps) {
                     className="group relative overflow-hidden rounded-[22px] bg-[#EA623E] aspect-square shadow-card-warm"
                   >
                     <img
-                      src="/images/hero-1.jpg"
+                      src="/images/hero-1.webp"
+                      fetchPriority="high"
+                      decoding="async"
                       alt="Smiling primary student holding a notebook against a warm terracotta studio backdrop"
                       className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
@@ -176,7 +178,8 @@ export function HeroSection({ onOpenBooking, onOpenTour }: HeroSectionProps) {
                     className="group relative overflow-hidden rounded-[22px] bg-[#B69EF7] aspect-[4/4.6] shadow-card-warm"
                   >
                     <img
-                      src="/images/hero-3.jpg"
+                      src="/images/hero-3.webp"
+                      decoding="async"
                       alt="Enthusiastic student reading an illustrated science workbook with a wooden globe"
                       className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
@@ -193,7 +196,9 @@ export function HeroSection({ onOpenBooking, onOpenTour }: HeroSectionProps) {
                     className="group relative overflow-hidden rounded-[22px] bg-[#3B6AF5] aspect-[4/4.6] shadow-card-warm"
                   >
                     <img
-                      src="/images/hero-2.jpg"
+                      src="/images/hero-2.webp"
+                      fetchPriority="high"
+                      decoding="async"
                       alt="Curious middle-school girl reading a hardcover textbook against a cobalt blue backdrop"
                       className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
@@ -208,7 +213,8 @@ export function HeroSection({ onOpenBooking, onOpenTour }: HeroSectionProps) {
                     className="group relative overflow-hidden rounded-[22px] bg-[#F0B43A] aspect-[4/3.4] shadow-card-warm"
                   >
                     <img
-                      src="/images/hero-4.jpg"
+                      src="/images/hero-4.webp"
+                      decoding="async"
                       alt="Confident student smiling playfully with a folded paper airplane against a marigold wall"
                       className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />

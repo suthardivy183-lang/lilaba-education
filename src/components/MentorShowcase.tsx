@@ -33,9 +33,10 @@ export function MentorShowcase() {
             <EditorialReveal delay={0.14} className="mt-8">
               <figure className="relative overflow-hidden rounded-[22px] bg-[#113025]">
                 <img
-                  src="/images/classroom-mentor.jpg"
+                  src="/images/classroom-mentor.webp"
                   alt="Friendly Indian male teacher warmly guiding a small mixed group of smiling students in an air-conditioned classroom with library shelves"
                   loading="lazy"
+                  decoding="async"
                   className="w-full aspect-[16/10] object-cover"
                 />
                 <figcaption className="px-5 py-3.5 bg-[#123327] text-[0.84rem] text-[#CFE0D7] flex items-center justify-between gap-4">
