@@ -103,15 +103,19 @@ export interface FaqItem {
 export const SITE_META = {
   brandName: 'Lilaba Education',
   motto: 'A Step Towards Perfection',
+  mentorName: 'Devendrabhai Suthar',
   tagline:
-    'A warm, family-like Std 1–10 tuition centre teaching from the very basics — with AC classrooms, science lab, library, Sunday tests, and our digital student tracking app.',
-  address: 'Lilaba Education Campus · AC Classrooms, Science Lab & Library',
+    'A warm, family-like Std 1–10 tuition centre in Yogi Chowk, Surat led by Devendrabhai Suthar Sir — teaching from the very basics with AC classrooms, science lab, library, Sunday tests, and our digital parent app.',
+  locationShort: 'Yogi Chowk, Surat',
+  address: 'Lilaba Education, Yogi Chowk, Surat, Gujarat — 395010',
+  mapsUrl: 'https://maps.app.goo.gl/CLqDb6xnZaZLKt8e8?g_st=awb',
+  mapsEmbedUrl: 'https://maps.google.com/maps?q=21.201063,72.877569&z=16&output=embed',
   phone: '+91 99255 09687',
   whatsappNumber: '919925509687',
-  email: 'admissions@lilabaeducation.in',
+  email: 'princestout111@gmail.com',
   timings: 'Mon – Sat · 4:00 PM – 8:00 PM | Sunday: Weekly Test',
   batchTimingShort: '4:00 PM – 6:00 PM & 6:00 PM – 8:00 PM',
-  familiesCount: 'Std 1–10 families',
+  familiesCount: 'Std 1–10 families · Yogi Chowk, Surat',
   ratingScore: '4.9',
   reviewsCount: 'parent reviews',
 }
@@ -251,9 +255,9 @@ export const SHOWCASE_FEATURES: ShowcaseFeature[] = [
   },
   {
     id: 'mentors',
-    title: 'One dedicated Sir, family bond',
+    title: 'Devendrabhai Suthar Sir, family bond',
     description:
-      'Led personally by one warm, approachable male mentor. No strict coaching fear — students speak freely, laugh, and learn like a close-knit family.',
+      'Led personally by Devendrabhai Suthar Sir. No strict coaching fear — students speak freely, laugh, and learn like a close-knit family.',
   },
   {
     id: 'focused',
@@ -354,9 +358,9 @@ export const STUDENT_APP_FEATURES: StudentAppFeature[] = [
 export const ROUTINE_STEPS: RoutineStep[] = [
   {
     number: '01',
-    title: 'Meet Sir & check basics',
+    title: 'Meet Devendrabhai Sir & check basics',
     description:
-      'Visit our AC classroom, meet Sir in person, and talk openly about your child’s current basics, strengths, and comfort.',
+      'Visit our Yogi Chowk, Surat AC classroom, meet Devendrabhai Suthar Sir in person, and talk openly about your child’s current basics and comfort.',
     badgeBg: '#FDECE4',
     badgeText: '#9B3A1B',
   },
@@ -391,7 +395,7 @@ export const FEATURED_STORIES: FeaturedStory[] = [
     id: 'aarav-story',
     eyebrow: 'Parent Story · Std 10 Student',
     quote:
-      '“Aarav joined with shaky Maths basics and was terrified of school tests. Sir never scolded him — he started right from scratch like family. Now Aarav wears his Sunday topper shirt badge proudly and checks his own progress on the parent app.”',
+      '“Aarav joined with shaky Maths basics and was terrified of school tests. Devendrabhai Sir never scolded him — he started right from scratch like family. Now Aarav wears his Sunday topper shirt badge proudly and checks his own progress on the parent app.”',
     author: 'Priya & Rajesh Patel',
     role: 'Parents of Aarav · Std 10 (6:00–8:00 PM Batch)',
     metricValue: 'From Basics',

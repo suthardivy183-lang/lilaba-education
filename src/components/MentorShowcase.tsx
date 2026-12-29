@@ -24,9 +24,10 @@ export function MentorShowcase() {
                 Built like a family — patient, warm, personal
               </h2>
               <p className="mt-5 text-[0.98rem] leading-[1.68] text-[#CFE0D7] max-w-[44ch]">
-                Not a strict coaching hall. At Lilaba Education, one dedicated Sir mentors around
-                10 students per batch from the very basics inside comfortable AC classrooms — with
-                our own science lab, library, and parent tracking app.
+                Not a strict coaching hall. At Lilaba Education in Yogi Chowk, Surat,{' '}
+                <strong className="font-semibold text-[#FAF7F0]">Devendrabhai Suthar Sir</strong>{' '}
+                mentors around 10 students per batch from the very basics inside comfortable AC
+                classrooms — with our own science lab, library, and parent tracking app.
               </p>
             </EditorialReveal>
 
@@ -40,7 +41,7 @@ export function MentorShowcase() {
                   className="w-full aspect-[16/10] object-cover"
                 />
                 <figcaption className="px-5 py-3.5 bg-[#123327] text-[0.84rem] text-[#CFE0D7] flex items-center justify-between gap-4">
-                  <span>AC Classroom · 4–6 PM &amp; 6–8 PM · Mon–Sat</span>
+                  <span>Mentor: Devendrabhai Suthar · Yogi Chowk, Surat</span>
                   <span className="font-semibold text-[#F2B830]">~10 students</span>
                 </figcaption>
               </figure>

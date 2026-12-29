@@ -26,15 +26,15 @@ export function FaqSection({ onOpenBooking }: FaqSectionProps) {
               Everything you were about to ask
             </h2>
             <p className="mt-4 text-[0.96rem] leading-[1.66] text-[#505A54] max-w-[34ch]">
-              Still unsure whether 4–6 PM or 6–8 PM fits your child best? Speak with Sir directly
-              and visit our campus.
+              Still unsure whether 4–6 PM or 6–8 PM fits your child best? Speak with Devendrabhai
+              Suthar Sir directly and visit our Yogi Chowk campus.
             </p>
             <button
               type="button"
               onClick={onOpenBooking}
               className="mt-5 inline-flex items-center gap-2 min-h-[44px] py-2 text-[0.95rem] font-semibold text-[#173E30] hover:text-[#0F2A20] group cursor-pointer"
             >
-              Talk to Sir
+              Talk to Devendrabhai Sir
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </EditorialReveal>

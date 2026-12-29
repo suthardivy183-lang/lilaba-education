@@ -24,7 +24,7 @@ const COOLDOWN_MS = 15_000
 
 export function buildWhatsAppEnquiryUrl(payload: EnquiryPayload): string {
   const lines = [
-    'Namaste Sir! New Admission Enquiry — Lilaba Education',
+    'Namaste Devendrabhai Sir! New Admission Enquiry — Lilaba Education',
     '',
     `• Name: ${payload.name.trim()}`,
     `• Mobile: ${payload.phone.trim()}`,

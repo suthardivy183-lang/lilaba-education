@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { CheckCircle2, MessageCircle, Phone } from 'lucide-react'
+import { CheckCircle2, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { SITE_META } from '../data/siteData'
 import { submitEnquiry, type EnquirySubmitResult } from '../lib/enquiryService'
 import { BrandLogoMark } from './EditorialIcons'
@@ -103,21 +103,22 @@ export function EnrollmentBanner() {
                   Admission enquiry for Std 1 to 10
                 </h2>
                 <p className="mt-4 text-[0.98rem] leading-[1.68] text-[#E6EFEA] max-w-[40ch]">
-                  Share your child’s standard and preferred slot (4–6 PM or 6–8 PM). Sir will call
-                  you back to share annual fee details and invite you to visit our AC classroom,
-                  science lab, and library.
+                  Share your child’s standard and preferred slot (4–6 PM or 6–8 PM).{' '}
+                  <strong className="font-semibold text-[#FAF7F0]">Devendrabhai Suthar Sir</strong>{' '}
+                  will call you back with annual fee details and welcome you to our Yogi Chowk,
+                  Surat campus.
                 </p>
-                <div className="mt-7 space-y-2 text-[0.9rem] text-[#E6EFEA]">
+                <div className="mt-7 space-y-2.5 text-[0.9rem] text-[#E6EFEA]">
+                  <p>
+                    <span className="font-semibold text-[#F2B830]">Mentor:</span>{' '}
+                    {SITE_META.mentorName} Sir
+                  </p>
                   <p>
                     <span className="font-semibold text-[#F2B830]">Batches:</span> 4:00–6:00 PM
                     &amp; 6:00–8:00 PM (~10 students)
                   </p>
-                  <p>
-                    <span className="font-semibold text-[#F2B830]">Schedule:</span> Mon–Sat Classes
-                    · Sunday Weekly Test
-                  </p>
                   <p className="flex flex-wrap items-center gap-x-2">
-                    <span className="font-semibold text-[#F2B830]">Call / WhatsApp Sir:</span>
+                    <span className="font-semibold text-[#F2B830]">Call / WhatsApp:</span>
                     <a
                       href={`tel:${SITE_META.phone.replace(/\s+/g, '')}`}
                       className="inline-flex items-center min-h-[44px] py-2 -my-2 underline decoration-[#F2B830]/60 underline-offset-4 hover:text-[#F2B830]"
@@ -125,6 +126,26 @@ export function EnrollmentBanner() {
                       {SITE_META.phone}
                     </a>
                   </p>
+                  <p className="flex flex-wrap items-center gap-x-2">
+                    <span className="font-semibold text-[#F2B830]">Email:</span>
+                    <a
+                      href={`mailto:${SITE_META.email}`}
+                      className="inline-flex items-center min-h-[44px] py-2 -my-2 underline decoration-[#F2B830]/60 underline-offset-4 hover:text-[#F2B830]"
+                    >
+                      {SITE_META.email}
+                    </a>
+                  </p>
+                  <div className="pt-1">
+                    <a
+                      href={SITE_META.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 min-h-[44px] rounded-full bg-white/[0.1] hover:bg-white/[0.18] border border-white/[0.18] px-4 py-2 text-[0.86rem] font-semibold text-[#FAF7F0] transition-colors"
+                    >
+                      <MapPin className="w-4 h-4 text-[#F2B830]" />
+                      {SITE_META.locationShort} · Open in Google Maps
+                    </a>
+                  </div>
                 </div>
               </div>
 

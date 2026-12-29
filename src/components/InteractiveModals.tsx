@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Calendar, Check, CheckCircle2, Clock, MessageCircle, Phone, Users, X } from 'lucide-react'
+import { Calendar, Check, CheckCircle2, Clock, MapPin, MessageCircle, Phone, Users, X } from 'lucide-react'
 import { SITE_META, type ProgramItem } from '../data/siteData'
 import { submitEnquiry, type EnquirySubmitResult } from '../lib/enquiryService'
 import { EDITORIAL_EASE } from '../lib/motion'
@@ -183,9 +183,21 @@ export function EnquiryModal({ isOpen, presetGrade, onClose }: EnquiryModalProps
               </a>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-white border border-[#EAE2D3] p-4 text-left text-[0.86rem] text-[#555F59] space-y-1">
-              <p className="font-semibold text-[#1A211D]">{SITE_META.brandName}</p>
+            <div className="mt-6 rounded-2xl bg-white border border-[#EAE2D3] p-4 text-left text-[0.86rem] text-[#555F59] space-y-1.5">
+              <p className="font-semibold text-[#1A211D]">
+                {SITE_META.brandName} · {SITE_META.mentorName} Sir
+              </p>
+              <p>{SITE_META.address}</p>
               <p>{SITE_META.timings}</p>
+              <a
+                href={SITE_META.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[40px] py-1 font-semibold text-[#173E30] underline underline-offset-4"
+              >
+                <MapPin className="w-3.5 h-3.5" />
+                Open location in Google Maps
+              </a>
             </div>
 
             <button
